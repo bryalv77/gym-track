@@ -19,6 +19,7 @@ import { authStateChanged } from '../../store/slices/authSlice';
 import { clearGuest, formatCode, refreshGuest, subscribeToGuest, type GuestData } from '../../services/guest';
 import { LANGUAGES, getLanguageOverride, setLanguage, type LanguageCode } from '../../i18n';
 import { confirmAction } from '../../utils/confirm';
+import { LegalLinks } from '../../components/LegalLinks';
 
 /** Profile tab of a guest session: plan info, appearance, language, and leaving guest mode. */
 export function GuestProfileScreen() {
@@ -56,7 +57,16 @@ export function GuestProfileScreen() {
     <Screen>
       <NavBar large title={t('profile.title')} subtitle={t('guest.name')} />
 
-      {guest ? (
+      {guest?.solo ? (
+        <>
+          <ListGroupHeader label={t('guest.solo.header')} />
+          <Card style={styles.card}>
+            <AppText variant="footnote" color={colors.secondaryLabel}>
+              {t('guest.solo.profileNote')}
+            </AppText>
+          </Card>
+        </>
+      ) : guest ? (
         <>
           <ListGroupHeader label={t('guest.profile.planHeader')} />
           <Card style={styles.card}>
@@ -133,6 +143,8 @@ export function GuestProfileScreen() {
           }
         />
       </ListGroup>
+
+      <LegalLinks />
     </Screen>
   );
 }

@@ -2,6 +2,15 @@ export const guest = {
   en: {
     "name": "Guest",
     "useWithoutAccount": "Use without an account",
+    "solo": {
+      "start": "Train on my own (offline)",
+      "header": "TRAINING ON YOUR OWN",
+      "profileNote": "Your routines and progress are saved on this device only. Sign in or create an account to keep your routines in your account and sync them across devices.",
+      "addRoutine": "Add a routine to this day",
+      "removeRoutine": "Remove from this day",
+      "removeTitle": "Remove routine?",
+      "removeMessage": "\"{{routine}}\" will be removed from this day."
+    },
     "enter": {
       "title": "Enter your plan code",
       "subtitle": "Your coach gave you a code. Enter it to see your exercises, no account needed.",
@@ -52,6 +61,15 @@ export const guest = {
   es: {
     "name": "Invitado",
     "useWithoutAccount": "Usar sin cuenta",
+    "solo": {
+      "start": "Entrenar por mi cuenta (sin conexión)",
+      "header": "ENTRENANDO POR TU CUENTA",
+      "profileNote": "Tus rutinas y tu progreso se guardan solo en este dispositivo. Inicia sesión o crea una cuenta para guardar tus rutinas en tu cuenta y sincronizarlas entre dispositivos.",
+      "addRoutine": "Añadir una rutina a este día",
+      "removeRoutine": "Quitar de este día",
+      "removeTitle": "¿Quitar rutina?",
+      "removeMessage": "Se quitará \"{{routine}}\" de este día."
+    },
     "enter": {
       "title": "Ingresa tu código de plan",
       "subtitle": "Tu entrenador te dio un código. Ingrésalo para ver tus ejercicios, sin crear cuenta.",
@@ -102,6 +120,15 @@ export const guest = {
   pt: {
     "name": "Convidado",
     "useWithoutAccount": "Usar sem conta",
+    "solo": {
+      "start": "Treinar por conta própria (offline)",
+      "header": "TREINANDO POR CONTA PRÓPRIA",
+      "profileNote": "Suas rotinas e seu progresso ficam salvos apenas neste dispositivo. Entre ou crie uma conta para manter suas rotinas na conta e sincronizá-las entre dispositivos.",
+      "addRoutine": "Adicionar uma rotina a este dia",
+      "removeRoutine": "Remover deste dia",
+      "removeTitle": "Remover rotina?",
+      "removeMessage": "\"{{routine}}\" será removida deste dia."
+    },
     "enter": {
       "title": "Digite o código do plano",
       "subtitle": "Seu treinador lhe deu um código. Digite-o para ver seus exercícios, sem criar conta.",
@@ -152,6 +179,15 @@ export const guest = {
   de: {
     "name": "Gast",
     "useWithoutAccount": "Ohne Konto nutzen",
+    "solo": {
+      "start": "Allein trainieren (offline)",
+      "header": "ALLEIN TRAINIEREN",
+      "profileNote": "Deine Routinen und dein Fortschritt werden nur auf diesem Gerät gespeichert. Melde dich an oder erstelle ein Konto, um deine Routinen im Konto zu behalten und geräteübergreifend zu synchronisieren.",
+      "addRoutine": "Routine zu diesem Tag hinzufügen",
+      "removeRoutine": "Von diesem Tag entfernen",
+      "removeTitle": "Routine entfernen?",
+      "removeMessage": "„{{routine}}“ wird von diesem Tag entfernt."
+    },
     "enter": {
       "title": "Plan-Code eingeben",
       "subtitle": "Dein Coach hat dir einen Code gegeben. Gib ihn ein, um deine Übungen zu sehen, ganz ohne Konto.",
@@ -202,6 +238,15 @@ export const guest = {
   fr: {
     "name": "Invité",
     "useWithoutAccount": "Utiliser sans compte",
+    "solo": {
+      "start": "M'entraîner seul (hors ligne)",
+      "header": "ENTRAÎNEMENT EN SOLO",
+      "profileNote": "Vos routines et vos progrès sont enregistrés uniquement sur cet appareil. Connectez-vous ou créez un compte pour garder vos routines dans votre compte et les synchroniser entre vos appareils.",
+      "addRoutine": "Ajouter une routine à ce jour",
+      "removeRoutine": "Retirer de ce jour",
+      "removeTitle": "Retirer la routine ?",
+      "removeMessage": "« {{routine}} » sera retirée de ce jour."
+    },
     "enter": {
       "title": "Saisissez votre code de plan",
       "subtitle": "Votre coach vous a donné un code. Saisissez-le pour voir vos exercices, sans compte.",

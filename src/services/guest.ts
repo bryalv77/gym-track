@@ -390,5 +390,6 @@ export async function importSoloRoutines(
       return exerciseId ? [{ ...item, exerciseId }] : [];
     });
     await save({ name: routine.name, items });
+    await deleteGuestRoutine(routine.id); // so a retry after a failure doesn't duplicate it
   }
 }

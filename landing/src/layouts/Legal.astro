@@ -1,0 +1,43 @@
+---
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Fitlance</title>
+    <meta name="theme-color" content="#EE7533" />
+    <link rel="icon" href="/favicon.png" />
+  </head>
+  <body>
+    <header><a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32" />Fitlance</a></header>
+    <main>
+      <h1>{title}</h1>
+      <p class="updated">Last updated: 3 December 2026</p>
+      <slot />
+    </main>
+    <footer>
+      <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a> · <a href="mailto:info@devalv.com">info@devalv.com</a>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { --accent: #ee7533; --bg: #fffaf6; --ink: #1c1410; --muted: #6b5d54; --line: #eadfd6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17110d; --ink: #f7efe8; --muted: #b3a498; --line: #33271f; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  header, main, footer { width: min(760px, 100% - 32px); margin-inline: auto; }
+  header { padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: inherit; }
+  .brand img { border-radius: 8px; }
+  h1 { font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: -0.02em; margin: 32px 0 4px; }
+  h2 { font-size: 1.25rem; margin: 36px 0 8px; }
+  .updated { color: var(--muted); margin-top: 0; }
+  a { color: var(--accent); }
+  li { margin: 4px 0; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
+</style>

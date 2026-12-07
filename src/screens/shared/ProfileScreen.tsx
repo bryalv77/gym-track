@@ -24,10 +24,13 @@ import { selectGymName } from '../../store/slices/gymsSlice';
 import { selectUserById } from '../../store/slices/membersSlice';
 import {
   changeUserPassword,
+  deleteAccount,
   updateUserProfile,
 } from '../../services/auth';
 import { MIN_PASSWORD_LENGTH, type UpdateUserPatch } from '../../types/api';
 import { pickAvatarDataUrl } from '../../utils/photo';
+import { confirmAction } from '../../utils/confirm';
+import { LegalLinks } from '../../components/LegalLinks';
 import { LANGUAGES, getLanguageOverride, setLanguage, type LanguageCode } from '../../i18n';
 
 /** Profile for every role: photo, name, password, appearance, sign out. */
@@ -66,8 +69,19 @@ export function ProfileScreen() {
   const [passwordMessage, setPasswordMessage] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
+  const [deleteError, setDeleteError] = useState(false);
 
   if (!profile) return null;
+
+  const handleDeleteAccount = () =>
+    confirmAction(t('profile.deleteAccountTitle'), t('profile.deleteAccountMessage'), async () => {
+      try {
+        await deleteAccount(profile.uid);
+      } catch (error) {
+        console.warn('[ProfileScreen] delete account failed', error);
+        setDeleteError(true);
+      }
+    });
 
   const nameChanged = name.trim() !== profile.name && name.trim().length > 0;
 
@@ -299,7 +313,20 @@ export function ProfileScreen() {
           destructive
           onPress={() => dispatch(signOutThunk())}
         />
+        <ListRow
+          title={t('profile.deleteAccount')}
+          icon={{ name: 'trash-outline', color: colors.systemRed, background: colors.redTint }}
+          destructive
+          onPress={handleDeleteAccount}
+        />
       </ListGroup>
+      {deleteError ? (
+        <AppText variant="footnote" color={colors.systemRed}>
+          {t('profile.deleteAccountFailed')}
+        </AppText>
+      ) : null}
+
+      <LegalLinks />
     </Screen>
   );
 }

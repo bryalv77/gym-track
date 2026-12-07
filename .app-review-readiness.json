@@ -1,0 +1,19 @@
+{
+  "build": "1.0.0 (8)",
+  "checked_on": "2026-12-07",
+  "enforce": false,
+  "checks": {
+    "demo_account": "todo",
+    "live_backend": "pass",
+    "review_notes": "pass",
+    "screenshots_match_build": "pass",
+    "account_deletion_device_test": "todo",
+    "privacy_labels_match_runtime": "pass",
+    "iap_reachable_by_reviewer": "n/a"
+  },
+  "notes": {
+    "demo_account": "review.demo@devalv.com seeded with workouts through 2027-01-21; password still to be entered in App Store Connect by the owner.",
+    "account_deletion_device_test": "DELETE /api/users/:uid is live and covered by API tests; not yet tapped through on a real device.",
+    "iap_reachable_by_reviewer": "Fitlance is free with no in-app purchases or subscriptions."
+  }
+}

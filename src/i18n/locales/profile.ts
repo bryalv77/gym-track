@@ -34,7 +34,14 @@ export const profile = {
     "noCoachHint": "An admin will assign your coach soon.",
     "session": "Session",
     "signOut": "Sign out",
-    "signOutConfirm": "Are you sure you want to sign out of your account?"
+    "signOutConfirm": "Are you sure you want to sign out of your account?",
+    "deleteAccount": "Delete account",
+    "deleteAccountTitle": "Delete your account?",
+    "deleteAccountMessage": "This permanently deletes your account and all your data (workouts, measurements, photos, routines). This cannot be undone.",
+    "deleteAccountFailed": "Could not delete your account. Try again.",
+    "legal": "Legal",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms of Use"
   },
   es: {
     "roles": {
@@ -71,7 +78,14 @@ export const profile = {
     "noCoachHint": "Un administrador te asignará tu entrenador pronto.",
     "session": "Sesión",
     "signOut": "Cerrar sesión",
-    "signOutConfirm": "¿Seguro que quieres cerrar sesión en tu cuenta?"
+    "signOutConfirm": "¿Seguro que quieres cerrar sesión en tu cuenta?",
+    "deleteAccount": "Eliminar cuenta",
+    "deleteAccountTitle": "¿Eliminar tu cuenta?",
+    "deleteAccountMessage": "Se eliminarán de forma permanente tu cuenta y todos tus datos (entrenamientos, medidas, fotos, rutinas). No se puede deshacer.",
+    "deleteAccountFailed": "No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
+    "legal": "Legal",
+    "privacyPolicy": "Política de privacidad",
+    "terms": "Términos de uso"
   },
   pt: {
     "roles": {
@@ -108,7 +122,14 @@ export const profile = {
     "noCoachHint": "Um administrador atribuirá seu treinador em breve.",
     "session": "Sessão",
     "signOut": "Sair",
-    "signOutConfirm": "Tem certeza de que deseja sair da sua conta?"
+    "signOutConfirm": "Tem certeza de que deseja sair da sua conta?",
+    "deleteAccount": "Excluir conta",
+    "deleteAccountTitle": "Excluir sua conta?",
+    "deleteAccountMessage": "Isso exclui permanentemente sua conta e todos os seus dados (treinos, medidas, fotos, rotinas). Não pode ser desfeito.",
+    "deleteAccountFailed": "Não foi possível excluir sua conta. Tente novamente.",
+    "legal": "Legal",
+    "privacyPolicy": "Política de privacidade",
+    "terms": "Termos de uso"
   },
   de: {
     "roles": {
@@ -145,7 +166,14 @@ export const profile = {
     "noCoachHint": "Ein Admin weist dir bald einen Coach zu.",
     "session": "Sitzung",
     "signOut": "Abmelden",
-    "signOutConfirm": "Möchtest du dich wirklich von deinem Konto abmelden?"
+    "signOutConfirm": "Möchtest du dich wirklich von deinem Konto abmelden?",
+    "deleteAccount": "Konto löschen",
+    "deleteAccountTitle": "Konto löschen?",
+    "deleteAccountMessage": "Dein Konto und alle deine Daten (Trainings, Messungen, Fotos, Routinen) werden dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "deleteAccountFailed": "Konto konnte nicht gelöscht werden. Versuche es erneut.",
+    "legal": "Rechtliches",
+    "privacyPolicy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen"
   },
   fr: {
     "roles": {
@@ -182,6 +210,13 @@ export const profile = {
     "noCoachHint": "Un admin va bientôt t’attribuer un coach.",
     "session": "Session",
     "signOut": "Se déconnecter",
-    "signOutConfirm": "Es-tu sûr de vouloir te déconnecter de ton compte ?"
+    "signOutConfirm": "Es-tu sûr de vouloir te déconnecter de ton compte ?",
+    "deleteAccount": "Supprimer le compte",
+    "deleteAccountTitle": "Supprimer votre compte ?",
+    "deleteAccountMessage": "Votre compte et toutes vos données (entraînements, mesures, photos, routines) seront supprimés définitivement. Action irréversible.",
+    "deleteAccountFailed": "Impossible de supprimer votre compte. Réessayez.",
+    "legal": "Mentions légales",
+    "privacyPolicy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation"
   },
 } as Record<'en' | 'es' | 'pt' | 'de' | 'fr', Record<string, any>>;

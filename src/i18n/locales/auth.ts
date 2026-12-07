@@ -3,7 +3,7 @@ export const auth = {
     "signIn": "Sign In",
     "tagline": "Train. Track. Progress.",
     "email": "Email",
-    "emailPlaceholder": "you@example.com",
+    "emailPlaceholder": "you@email.com",
     "password": "Password",
     "createAccountLink": "Create an account",
     "createAccount": "Create Account",

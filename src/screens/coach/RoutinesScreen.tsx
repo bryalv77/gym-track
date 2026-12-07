@@ -21,13 +21,14 @@ import { exerciseName } from '../../utils/defaultExerciseData';
 import type { Routine } from '../../types';
 import { matchesQuery } from '../../utils/search';
 
-/** Coach: their own routines (create, edit, delete). Routines are assigned to
- *  members from the Plan tab. */
+/** Coach (or a member without one): their own routines (create, edit, delete).
+ *  Coaches assign them from the Plan tab; members add them from Today. */
 export function RoutinesScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const routines = useAppSelector(selectRoutinesSorted);
   const exercisesById = useAppSelector((state) => state.exercises.byId);
+  const isCoach = useAppSelector((state) => state.auth.profile?.role === 'coach');
   const [query, setQuery] = useState('');
   const [formVisible, setFormVisible] = useState(false);
   const [editing, setEditing] = useState<Routine | null>(null);
@@ -55,7 +56,7 @@ export function RoutinesScreen() {
         onPress={() => openForm(null)}
         style={styles.newButton}
       />
-      {routines.length > 0 ? (
+      {isCoach && routines.length > 0 ? (
         <Button
           label={t('guest.share.button')}
           icon="key-outline"

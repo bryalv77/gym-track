@@ -62,3 +62,16 @@ usersRouter.patch('/:uid', requireSelfOrRole('uid', 'admin'), async (c) => {
 
   return c.json(mapUserRow(updated[0]));
 });
+
+// Apple 5.1.1(v): self-service account deletion. Assignments have no FK to users, so clear them first;
+// everything else (completions, measurements, selfies, routines, share codes) cascades.
+usersRouter.delete('/:uid', requireSelfOrRole('uid', 'admin'), async (c) => {
+  const uid = c.req.param('uid');
+  const sql = getSql(c.env);
+  const [, deleted] = await sql.transaction([
+    sql`DELETE FROM assignments WHERE member_id = ${uid} OR coach_id = ${uid}`,
+    sql`DELETE FROM users WHERE uid = ${uid} RETURNING uid`,
+  ]);
+  if (deleted.length === 0) return c.json({ error: 'User not found', code: 'users/not-found' }, 404);
+  return c.body(null, 204);
+});

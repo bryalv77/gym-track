@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { tabularNums, radius, useTheme, pressedOpacity } from '../../theme';
 import {
   AppText,
+  Button,
   Card,
   EmptyState,
   Ionicons,
@@ -20,6 +21,9 @@ import { NO_COMPLETIONS, selectCompletionsForDate } from '../../store/slices/com
 import { selectMeasurementsSorted } from '../../store/slices/measurementsSlice';
 import { selectSelfieForDate } from '../../store/slices/selfiesSlice';
 import { setCompletion } from '../../services/completions';
+import { unassignRoutine } from '../../services/assignments';
+import { isSelfCoached } from '../../services/guest';
+import { AssignRoutineModal } from '../../components/AssignRoutineModal';
 import { deleteSelfie } from '../../services/selfies';
 import { DatePager } from '../../components/DatePager';
 import { ExerciseDetailSheet } from '../../components/ExerciseDetailSheet';
@@ -53,6 +57,8 @@ export function TodayScreen() {
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [detailAssignmentId, setDetailAssignmentId] = useState<string | null>(null);
   const [selfieModalVisible, setSelfieModalVisible] = useState(false);
+  const [routineModalVisible, setRoutineModalVisible] = useState(false);
+  const selfCoached = isSelfCoached(profile);
   const [optimistic, setOptimistic] = useState<Record<string, number | null>>({});
   const [toggleError, setToggleError] = useState<string | null>(null);
 
@@ -147,13 +153,14 @@ export function TodayScreen() {
   // Exercises that came from a routine are shown under the routine's name
   // (read-only for the member); individually assigned ones go in their own group.
   const groups = useMemo(() => {
-    const routineGroups = new Map<string, { title: string; items: Assignment[] }>();
+    const routineGroups = new Map<string, { title: string; items: Assignment[]; routineId?: string }>();
     const individual: Assignment[] = [];
     for (const assignment of assignments) {
       if (assignment.routineId) {
         const group = routineGroups.get(assignment.routineId) ?? {
           title: assignment.routineName ?? '',
           items: [],
+          routineId: assignment.routineId,
         };
         group.items.push(assignment);
         routineGroups.set(assignment.routineId, group);
@@ -187,6 +194,15 @@ export function TodayScreen() {
       );
     }
   };
+
+  const removeRoutine = (routineId: string, title: string) =>
+    confirmAction(t('guest.solo.removeTitle'), t('guest.solo.removeMessage', { routine: title }), async () => {
+      try {
+        await unassignRoutine({ dateKey, routineId, memberId: profile.uid });
+      } catch (error) {
+        setToggleError(error instanceof Error && error.message ? error.message : t('common.genericError'));
+      }
+    });
 
   const handleDeleteSelfie = () => {
     if (!selfie) return;
@@ -270,6 +286,17 @@ export function TodayScreen() {
         </Card>
       )}
 
+      {selfCoached ? (
+        <Button
+          label={t('guest.solo.addRoutine')}
+          icon="add"
+          variant="tinted"
+          size="md"
+          onPress={() => setRoutineModalVisible(true)}
+          style={styles.addRoutine}
+        />
+      ) : null}
+
       {toggleError ? (
         <View style={[styles.errorBanner, { backgroundColor: colors.redTint }]} accessibilityRole="alert">
           <Ionicons name="alert-circle-outline" size={20} color={colors.systemRed} />
@@ -301,6 +328,14 @@ export function TodayScreen() {
                   />
                 ))}
               </View>
+              {selfCoached && 'routineId' in group && group.routineId ? (
+                <Button
+                  label={t('guest.solo.removeRoutine')}
+                  variant="plain"
+                  size="md"
+                  onPress={() => removeRoutine(group.routineId!, group.title)}
+                />
+              ) : null}
             </View>
           ))}
           <AppText variant="caption1" color={colors.tertiaryLabel} style={styles.hint}>
@@ -384,6 +419,14 @@ export function TodayScreen() {
           if (detailAssignment) toggle(detailAssignment);
         }}
       />
+
+      {selfCoached ? (
+        <AssignRoutineModal
+          visible={routineModalVisible}
+          onClose={() => setRoutineModalVisible(false)}
+          dateKey={dateKey}
+        />
+      ) : null}
 
       <SelfieFormModal
         visible={selfieModalVisible}
@@ -527,6 +570,7 @@ function WorkoutExerciseCard({
 }
 
 const styles = StyleSheet.create({
+  addRoutine: { marginTop: 12 },
   progressCard: { marginBottom: 16, gap: 12 },
   progressHeader: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   checkBadge: {

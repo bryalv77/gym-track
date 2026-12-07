@@ -96,6 +96,7 @@ const description =
 
     <footer>
       <span>© {new Date().getFullYear()} Fitlance</span>
+      <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:info@devalv.com">Support</a></span>
     </footer>
   </body>
 </html>
@@ -164,5 +165,5 @@ const description =
   .plain li { border-top: 2px solid var(--accent); padding-top: 14px; }
   .final { text-align: center; border-top: 1px solid var(--line); }
   .final p { margin-bottom: 24px; }
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
 </style>

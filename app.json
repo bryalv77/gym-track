@@ -43,7 +43,23 @@
     "plugins": [
       "expo-localization",
       "expo-font",
-      "./plugins/ios-scene-lifecycle"
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Fitlance uses your photo library so you can choose a profile picture or a progress selfie.",
+          "cameraPermission": "Fitlance uses the camera so you can take a profile picture or a progress selfie.",
+          "microphonePermission": false
+        }
+      ],
+      "./plugins/ios-scene-lifecycle",
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "organization": "devalv",
+          "project": "fitlance"
+        }
+      ]
     ]
   }
 }

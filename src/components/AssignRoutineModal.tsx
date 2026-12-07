@@ -39,9 +39,12 @@ export function AssignRoutineModal({
   const [memberQuery, setMemberQuery] = useState('');
   const { saving, error, setError, submit } = useSubmit('AssignRoutineModal');
 
+  // A member without a coach plans their own days: no member picker.
+  const forSelf = coach?.role === 'member';
+
   useResetOnChange([visible, initialMemberId], () => {
     setRoutineId(null);
-    setMemberIds(initialMemberId ? [initialMemberId] : []);
+    setMemberIds(forSelf && coach ? [coach.uid] : initialMemberId ? [initialMemberId] : []);
     setMemberQuery('');
     setError(null);
   }, visible);
@@ -132,6 +135,7 @@ export function AssignRoutineModal({
           ) : null}
         </View>
 
+        {forSelf ? null : (
         <View style={styles.section}>
           <AppText variant="footnote" color={colors.secondaryLabel}>
             {t('routines.assign.membersHeader')}
@@ -174,10 +178,13 @@ export function AssignRoutineModal({
             ))}
           </ChipRow>
         </View>
+        )}
 
-        <AppText variant="footnote" color={colors.tertiaryLabel}>
-          {t('routines.assign.note')}
-        </AppText>
+        {forSelf ? null : (
+          <AppText variant="footnote" color={colors.tertiaryLabel}>
+            {t('routines.assign.note')}
+          </AppText>
+        )}
       </View>
     </SheetModal>
   );

@@ -1,11 +1,14 @@
 import './src/i18n';
+import { initSentry, Sentry } from './src/config/sentry';
 import { Provider } from 'react-redux';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider } from './src/theme/ThemeProvider';
 import { store } from './src/store';
 import { RootNavigator } from './src/navigation/RootNavigator';
 
-export default function App() {
+initSentry();
+
+function App() {
   return (
     <Provider store={store}>
       <ThemeProvider>
@@ -16,3 +19,5 @@ export default function App() {
     </Provider>
   );
 }
+
+export default Sentry.wrap(App);

@@ -12,8 +12,9 @@ import {
   TextField,
 } from '../ui';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { clearAuthError, signInThunk } from '../store/slices/authSlice';
+import { authStateChanged, clearAuthError, signInThunk } from '../store/slices/authSlice';
 import { Turnstile } from '../components/Turnstile';
+import { guestProfile, startSolo } from '../services/guest';
 import type { AuthStackParamList } from '../navigation/types';
 
 type LoginScreenProps = NativeStackScreenProps<AuthStackParamList, 'Login'>;
@@ -96,6 +97,17 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
           onPress={() => {
             dispatch(clearAuthError());
             navigation.navigate('GuestCode');
+          }}
+        />
+        <Button
+          label={t('guest.solo.start')}
+          variant="plain"
+          size="md"
+          icon="barbell-outline"
+          onPress={async () => {
+            dispatch(clearAuthError());
+            await startSolo();
+            dispatch(authStateChanged({ profile: guestProfile() }));
           }}
         />
       </View>

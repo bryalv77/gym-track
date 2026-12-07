@@ -4,13 +4,19 @@ import { StatusBar } from 'expo-status-bar';
 import {
   DefaultTheme,
   NavigationContainer,
+  useNavigationContainerRef,
   type Theme,
 } from '@react-navigation/native';
+import {
+  captureError,
+  navigationIntegration,
+  setSentryUser,
+} from '../config/sentry';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useTheme } from '../theme';
 import { Ionicons, ScreenLoader, TabBar, type IconName } from '../ui';
-import type { Role } from '../types';
+import type { Role, UserProfile } from '../types';
 import type { AuthStackParamList } from './types';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { authStateChanged } from '../store/slices/authSlice';
@@ -20,7 +26,6 @@ import { GuestCodeScreen } from '../screens/GuestCodeScreen';
 import { GuestProfileScreen } from '../screens/member/GuestProfileScreen';
 import { clearGuest, guestProfile, importSoloRoutines, isSelfCoached, loadGuest } from '../services/guest';
 import { saveRoutine } from '../services/routines';
-import type { UserProfile } from '../types';
 import { LoginScreen } from '../screens/LoginScreen';
 import { SignUpScreen } from '../screens/SignUpScreen';
 import { TodayScreen } from '../screens/member/TodayScreen';
@@ -113,6 +118,11 @@ export function RootNavigator() {
   const { colors, mode } = useTheme();
   const dispatch = useAppDispatch();
   const { initialized, profile } = useAppSelector((state) => state.auth);
+  const navigationRef = useNavigationContainerRef();
+
+  useEffect(() => {
+    setSentryUser(profile);
+  }, [profile]);
 
   const navigationTheme: Theme = useMemo(
     () => ({
@@ -140,14 +150,18 @@ export function RootNavigator() {
       }
       try {
         const loaded = await fetchProfile();
-        // Routines written offline move into the account before the local copy is wiped.
-        await importSoloRoutines((input) => saveRoutine(loaded.uid, input)).catch((error) =>
-          console.warn('[auth] importing offline routines failed', error),
-        );
-        void clearGuest();
+        // Routines written offline move into the account before the local copy is
+        // wiped; if that fails the copy stays and the next sign-in retries.
+        importSoloRoutines((input) => saveRoutine(loaded.uid, input))
+          .then(() => clearGuest())
+          .catch((error) => {
+            console.warn('[auth] importing offline routines failed', error);
+            captureError(error, { area: 'auth.importSoloRoutines' });
+          });
         dispatch(authStateChanged({ profile: loaded }));
       } catch (error) {
         console.warn('[auth] failed to load profile', error);
+        captureError(error, { area: 'auth.fetchProfile' });
         dispatch(authStateChanged({ profile: null }));
       }
     });
@@ -162,7 +176,11 @@ export function RootNavigator() {
     <>
       <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
       <DataSync />
-      <NavigationContainer theme={navigationTheme}>
+      <NavigationContainer
+        ref={navigationRef}
+        onReady={() => navigationIntegration.registerNavigationContainer(navigationRef)}
+        theme={navigationTheme}
+      >
         {profile === null ? <AuthNavigator /> : <RoleTabs profile={profile} />}
       </NavigationContainer>
     </>

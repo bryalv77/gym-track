@@ -105,6 +105,12 @@ export async function signOutAccount(): Promise<void> {
 
 onUnauthorized(() => void signOutAccount());
 
+/** Permanently deletes the user's account and all their data, then signs out. */
+export async function deleteAccount(uid: string): Promise<void> {
+  await apiRequest<void>(`/api/users/${encodeURIComponent(uid)}`, { method: 'DELETE' });
+  await signOutAccount();
+}
+
 export function listenToAuth(
   callback: (user: AuthUserSession | null) => void,
 ): () => void {

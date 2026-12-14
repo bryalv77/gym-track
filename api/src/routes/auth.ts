@@ -4,6 +4,8 @@ import {
   MIN_PASSWORD_LENGTH,
   type AuthResponse,
   type ChangePasswordRequest,
+  type ForgotPasswordRequest,
+  type ResetPasswordRequest,
   type LoginRequest,
   type RegisterRequest,
 } from '../../../src/types/api';
@@ -13,6 +15,7 @@ import { mapUserRow } from '../db/mappers';
 import { hashPassword, verifyPassword, signAuthToken } from '../utils/crypto';
 import { requireAuth } from '../middleware/auth';
 import { requireHuman, turnstilePage } from '../middleware/turnstile';
+import { RESET_CODE_TTL_MS, newResetCode, resetEmail } from '../utils/resetCode';
 
 export const authRouter = new Hono<AppEnv>();
 
@@ -97,6 +100,60 @@ authRouter.post('/login', requireHuman, async (c) => {
 
   const response: AuthResponse = { token, profile };
   return c.json(response);
+});
+
+const MAX_RESET_ATTEMPTS = 5;
+
+authRouter.post('/forgot-password', requireHuman, async (c) => {
+  const body = await c.req.json<ForgotPasswordRequest>();
+  const email = (body.email ?? '').trim().toLowerCase();
+  const sql = getSql(c.env);
+  const rows = await sql`SELECT uid FROM users WHERE email = ${email} LIMIT 1`;
+  // Same answer whether or not the account exists, so this can't be used to find accounts.
+  if (rows.length === 0) return c.json({ ok: true });
+
+  const code = newResetCode();
+  const expiresAt = Date.now() + RESET_CODE_TTL_MS;
+  // A code younger than a minute is kept, so nobody can flood an inbox.
+  const saved = await sql`
+    INSERT INTO password_resets (uid, code_hash, expires_at)
+    VALUES (${rows[0].uid}, ${await hashPassword(code)}, ${expiresAt})
+    ON CONFLICT (uid) DO UPDATE SET code_hash = EXCLUDED.code_hash, expires_at = EXCLUDED.expires_at, attempts = 0
+    WHERE password_resets.expires_at < ${expiresAt - 60_000}
+    RETURNING uid
+  `;
+  if (saved.length > 0) {
+    // Sent after responding so timing doesn't reveal whether the account exists.
+    c.executionCtx.waitUntil(
+      c.env.EMAIL.send(resetEmail(email, code, body.lang)).catch((error) =>
+        console.error('Password reset email failed', error),
+      ),
+    );
+  }
+  return c.json({ ok: true });
+});
+
+authRouter.post('/reset-password', requireHuman, async (c) => {
+  const body = await c.req.json<ResetPasswordRequest>();
+  if (!body.newPassword || body.newPassword.length < MIN_PASSWORD_LENGTH) {
+    return c.json({ error: 'Weak password', code: 'auth/weak-password' }, 400);
+  }
+  const email = (body.email ?? '').trim().toLowerCase();
+  const sql = getSql(c.env);
+  // Count the attempt before checking it, so parallel guesses can't exceed the limit.
+  const rows = await sql`
+    UPDATE password_resets r SET attempts = r.attempts + 1
+    FROM users u
+    WHERE u.uid = r.uid AND u.email = ${email}
+      AND r.expires_at > ${Date.now()} AND r.attempts < ${MAX_RESET_ATTEMPTS}
+    RETURNING r.uid, r.code_hash
+  `;
+  if (rows.length === 0 || !(await verifyPassword((body.code ?? '').trim(), String(rows[0].code_hash)))) {
+    return c.json({ error: 'Invalid or expired code', code: 'auth/invalid-reset-code' }, 400);
+  }
+  await sql`UPDATE users SET password_hash = ${await hashPassword(body.newPassword)} WHERE uid = ${rows[0].uid}`;
+  await sql`DELETE FROM password_resets WHERE uid = ${rows[0].uid}`;
+  return c.json({ ok: true });
 });
 
 authRouter.get('/me', requireAuth, async (c) => {

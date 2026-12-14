@@ -73,6 +73,15 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
           returnKeyType="done"
           onSubmitEditing={handleSignIn}
         />
+        <Button
+          label={t('auth.forgot.link')}
+          variant="plain"
+          size="md"
+          onPress={() => {
+            dispatch(clearAuthError());
+            navigation.navigate('ForgotPassword', { email });
+          }}
+        />
         <Turnstile key={turnstileKey} onToken={setTurnstileToken} />
         {error ? (
           <AppText variant="footnote" color={colors.systemRed}>

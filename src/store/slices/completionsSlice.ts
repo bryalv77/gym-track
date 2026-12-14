@@ -3,22 +3,44 @@ import type { CompletionsByDate, CompletionsByUser, Completion } from '../../typ
 
 interface CompletionsState {
   byUser: CompletionsByUser;
+  /** Per-set marks, kept apart so exercise counts ignore them. */
+  setsByUser: CompletionsByUser;
 }
 
-const initialState: CompletionsState = { byUser: {} };
+const initialState: CompletionsState = { byUser: {}, setsByUser: {} };
+
+function splitSets(days: CompletionsByDate) {
+  const exercises: CompletionsByDate = {};
+  const sets: CompletionsByDate = {};
+  for (const [dateKey, day] of Object.entries(days)) {
+    for (const [taskId, completion] of Object.entries(day)) {
+      const target = taskId.includes('#') ? sets : exercises;
+      (target[dateKey] ??= {})[taskId] = completion;
+    }
+  }
+  return { exercises, sets };
+}
 
 const completionsSlice = createSlice({
   name: 'completions',
   initialState,
   reducers: {
     completionsUpdated(state, action: PayloadAction<CompletionsByUser>) {
-      state.byUser = action.payload;
+      state.byUser = {};
+      state.setsByUser = {};
+      for (const [uid, days] of Object.entries(action.payload)) {
+        const { exercises, sets } = splitSets(days);
+        state.byUser[uid] = exercises;
+        state.setsByUser[uid] = sets;
+      }
     },
     completionsUserUpdated(
       state,
       action: PayloadAction<{ uid: string; value: CompletionsByDate }>,
     ) {
-      state.byUser[action.payload.uid] = action.payload.value;
+      const { exercises, sets } = splitSets(action.payload.value);
+      state.byUser[action.payload.uid] = exercises;
+      state.setsByUser[action.payload.uid] = sets;
     },
   },
 });
@@ -44,6 +66,14 @@ export function selectCompletionDays(
   uid: string,
 ): CompletionsByDate {
   return state.completions.byUser[uid] ?? {};
+}
+
+export function selectSetsForDate(
+  state: { completions: CompletionsState },
+  uid: string,
+  dateKey: string,
+): Record<string, Completion> {
+  return state.completions.setsByUser[uid]?.[dateKey] ?? NO_COMPLETIONS;
 }
 
 /** Completed-exercise count for one user across a list of date keys. */

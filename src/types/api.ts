@@ -24,6 +24,20 @@ export interface LoginRequest {
   turnstileToken: string;
 }
 
+export interface ForgotPasswordRequest {
+  email: string;
+  /** Picks the language of the email. */
+  lang: string;
+  turnstileToken: string;
+}
+
+export interface ResetPasswordRequest {
+  email: string;
+  code: string;
+  newPassword: string;
+  turnstileToken: string;
+}
+
 export interface ChangePasswordRequest {
   currentPassword: string;
   newPassword: string;

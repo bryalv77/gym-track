@@ -108,6 +108,14 @@ CREATE TABLE IF NOT EXISTS app_meta (
   updated_at BIGINT NOT NULL
 );
 
+-- One pending password-reset code per user, deleted once used.
+CREATE TABLE IF NOT EXISTS password_resets (
+  uid TEXT PRIMARY KEY REFERENCES users(uid) ON DELETE CASCADE,
+  code_hash TEXT NOT NULL,
+  expires_at BIGINT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0
+);
+
 -- Plan codes a coach hands out so someone can use the app without an account.
 -- A code unlocks one routine (read-only snapshot) and follows later edits to it.
 CREATE TABLE IF NOT EXISTS share_codes (

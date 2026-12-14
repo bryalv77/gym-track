@@ -17,10 +17,15 @@ import {
 import { useAppSelector } from '../../store/hooks';
 import { selectMemberAssignments } from '../../store/slices/assignmentsSlice';
 import { selectExerciseById } from '../../store/slices/exercisesSlice';
-import { NO_COMPLETIONS, selectCompletionsForDate } from '../../store/slices/completionsSlice';
+import {
+  NO_COMPLETIONS,
+  selectCompletionsForDate,
+  selectSetsForDate,
+} from '../../store/slices/completionsSlice';
 import { selectMeasurementsSorted } from '../../store/slices/measurementsSlice';
 import { selectSelfieForDate } from '../../store/slices/selfiesSlice';
 import { setCompletion } from '../../services/completions';
+import { setChanges, setKey } from '../../utils/sets';
 import { unassignRoutine } from '../../services/assignments';
 import { isSelfCoached } from '../../services/guest';
 import { AssignRoutineModal } from '../../components/AssignRoutineModal';
@@ -70,6 +75,9 @@ export function TodayScreen() {
   const completions = useAppSelector((state) =>
     profile ? selectCompletionsForDate(state, profile.uid, dateKey) : NO_COMPLETIONS,
   );
+  const setMarks = useAppSelector((state) =>
+    profile ? selectSetsForDate(state, profile.uid, dateKey) : NO_COMPLETIONS,
+  );
   const completionDays = useAppSelector(
     (state) => (profile ? Object.keys(state.completions.byUser[profile.uid] ?? {}) : []),
     shallowEqual,
@@ -95,12 +103,12 @@ export function TodayScreen() {
 
   // Drop an optimistic override once the store reflects the intended state,
   // so the subscription's eventual update doesn't cause a visible flicker.
-  useResetOnChange([completions], () => {
+  useResetOnChange([completions, setMarks], () => {
     setOptimistic((prev) => {
       let changed = false;
       const next: Record<string, number | null> = {};
       for (const [id, doneAt] of Object.entries(prev)) {
-        if ((completions[id] != null) === (doneAt !== null)) {
+        if (((completions[id] ?? setMarks[id]) != null) === (doneAt !== null)) {
           changed = true;
         } else {
           next[id] = doneAt;
@@ -113,7 +121,7 @@ export function TodayScreen() {
   const isDone = (id: string): boolean =>
     Object.prototype.hasOwnProperty.call(optimistic, id)
       ? optimistic[id] !== null
-      : completions[id] != null;
+      : (completions[id] ?? setMarks[id]) != null;
 
   const completionFor = (id: string): Completion | undefined => {
     if (Object.prototype.hasOwnProperty.call(optimistic, id)) {
@@ -174,17 +182,28 @@ export function TodayScreen() {
 
   if (!profile) return null;
 
-  const toggle = async (assignment: Assignment) => {
-    const desired = !isDone(assignment.id);
+  /** Sets prescribed for the exercise; 1 means a single check. */
+  const setCount = (assignment: Assignment): number => {
+    const fields = exercisesById[assignment.exerciseId]?.metricFields ?? [];
+    if (!fields.some((field) => field.key === 'sets')) return 1;
+    return Math.min(20, Math.max(1, Math.floor(Number(assignment.metrics.sets) || 1)));
+  };
+
+  const apply = async (changes: Array<[key: string, done: boolean]>) => {
     setToggleError(null);
-    setOptimistic((prev) => ({ ...prev, [assignment.id]: desired ? Date.now() : null }));
+    setOptimistic((prev) => ({
+      ...prev,
+      ...Object.fromEntries(changes.map(([key, done]) => [key, done ? Date.now() : null])),
+    }));
     try {
-      await setCompletion(profile.uid, dateKey, assignment.id, desired);
-      if (desired) successHaptic();
+      for (const [key, done] of changes) {
+        await setCompletion(profile.uid, dateKey, key, done);
+      }
+      if (changes.some(([, done]) => done)) successHaptic();
     } catch (error) {
       setOptimistic((prev) => {
         const next = { ...prev };
-        delete next[assignment.id];
+        for (const [key] of changes) delete next[key];
         return next;
       });
       setToggleError(
@@ -194,6 +213,22 @@ export function TodayScreen() {
       );
     }
   };
+
+  /** Marks or unmarks the whole exercise, dropping any partial set marks. */
+  const toggle = (assignment: Assignment) => {
+    const marked = Array.from({ length: setCount(assignment) }, (_, i) =>
+      setKey(assignment.id, i + 1),
+    ).filter(isDone);
+    return apply([
+      [assignment.id, !isDone(assignment.id)],
+      ...marked.map((key): [string, boolean] => [key, false]),
+    ]);
+  };
+
+  const toggleSet = (assignment: Assignment, set: number) =>
+    apply(
+      setChanges(assignment.id, setCount(assignment), isDone(assignment.id), isDone, set),
+    );
 
   const removeRoutine = (routineId: string, title: string) =>
     confirmAction(t('guest.solo.removeTitle'), t('guest.solo.removeMessage', { routine: title }), async () => {
@@ -324,6 +359,11 @@ export function TodayScreen() {
                     completion={completionFor(assignment.id)}
                     kcal={caloriesFor(assignment)}
                     onToggle={() => toggle(assignment)}
+                    sets={Array.from(
+                      { length: setCount(assignment) },
+                      (_, i) => isDone(assignment.id) || isDone(setKey(assignment.id, i + 1)),
+                    )}
+                    onToggleSet={(set) => toggleSet(assignment, set)}
                     onOpenDetail={() => setDetailAssignmentId(assignment.id)}
                   />
                 ))}
@@ -445,12 +485,17 @@ function WorkoutExerciseCard({
   completion,
   kcal,
   onToggle,
+  sets,
+  onToggleSet,
   onOpenDetail,
 }: {
   assignment: Assignment;
   completion?: Completion;
   kcal: number;
   onToggle: () => void;
+  /** Checked state of each set. */
+  sets: boolean[];
+  onToggleSet: (set: number) => void;
   onOpenDetail: () => void;
 }) {
   const { colors } = useTheme();
@@ -495,25 +540,27 @@ function WorkoutExerciseCard({
               {name}
             </AppText>
           </View>
-          <Pressable
-            onPress={(event) => {
-              event.stopPropagation();
-              onToggle();
-            }}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: done }}
-            accessibilityLabel={done ? t('member.detail.markNotDone') : t('member.detail.markDone')}
-            style={({ pressed }) => [
-              styles.completeButton,
-              {
-                backgroundColor: done ? colors.systemGreen : colors.fill,
-                borderColor: done ? colors.systemGreen : colors.systemGray2,
-              },
-              pressed && styles.pressed,
-            ]}
-          >
-            <Ionicons name="checkmark" size={26} color={done ? colors.onAccent : colors.secondaryLabel} />
-          </Pressable>
+          {sets.length > 1 ? null : (
+            <Pressable
+              onPress={(event) => {
+                event.stopPropagation();
+                onToggle();
+              }}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: done }}
+              accessibilityLabel={done ? t('member.detail.markNotDone') : t('member.detail.markDone')}
+              style={({ pressed }) => [
+                styles.completeButton,
+                {
+                  backgroundColor: done ? colors.systemGreen : colors.fill,
+                  borderColor: done ? colors.systemGreen : colors.systemGray2,
+                },
+                pressed && styles.pressed,
+              ]}
+            >
+              <Ionicons name="checkmark" size={26} color={done ? colors.onAccent : colors.secondaryLabel} />
+            </Pressable>
+          )}
         </View>
 
         {exercise && exercise.metricFields.length > 0 ? (
@@ -565,6 +612,36 @@ function WorkoutExerciseCard({
           ) : null}
         </View>
       </Pressable>
+
+      {sets.length > 1 ? (
+        <View style={styles.setsRow}>
+          {sets.map((checked, index) => (
+            <Pressable
+              key={index}
+              onPress={() => onToggleSet(index + 1)}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked }}
+              accessibilityLabel={t('member.today.set', { number: index + 1 })}
+              style={({ pressed }) => [
+                styles.completeButton,
+                {
+                  backgroundColor: checked ? colors.systemGreen : colors.fill,
+                  borderColor: checked ? colors.systemGreen : colors.systemGray2,
+                },
+                pressed && styles.pressed,
+              ]}
+            >
+              {checked ? (
+                <Ionicons name="checkmark" size={26} color={colors.onAccent} />
+              ) : (
+                <AppText variant="headline" color={colors.secondaryLabel} style={tabularNums}>
+                  {index + 1}
+                </AppText>
+              )}
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
     </Card>
   );
 }
@@ -612,6 +689,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  setsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
   metricPillsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   metricPill: {
     flex: 1,

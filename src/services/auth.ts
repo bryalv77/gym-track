@@ -10,12 +10,15 @@ import {
 import type {
   AuthResponse,
   ChangePasswordRequest,
+  ForgotPasswordRequest,
+  ResetPasswordRequest,
   LoginRequest,
   RegisterRequest,
   UpdateUserPatch,
 } from '../types/api';
 import type { Role, UserProfile } from '../types';
 import i18n from '../i18n';
+import { currentLang } from '../utils/defaultExerciseData';
 
 export interface AuthUserSession {
   uid: string;
@@ -68,6 +71,16 @@ export async function signIn(email: string, password: string, turnstileToken: st
   });
   await setAuthToken(res.token);
   setSessionProfile(res.profile, true);
+}
+
+export async function requestPasswordReset(email: string, turnstileToken: string): Promise<void> {
+  const body: ForgotPasswordRequest = { email: email.trim(), lang: currentLang(), turnstileToken };
+  await apiRequest<unknown>('/api/auth/forgot-password', { method: 'POST', body: JSON.stringify(body) });
+}
+
+export async function resetPassword(params: ResetPasswordRequest): Promise<void> {
+  const body: ResetPasswordRequest = { ...params, email: params.email.trim(), code: params.code.trim() };
+  await apiRequest<unknown>('/api/auth/reset-password', { method: 'POST', body: JSON.stringify(body) });
 }
 
 export async function registerAccount(params: {

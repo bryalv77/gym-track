@@ -1,5 +1,20 @@
 export const auth = {
   en: {
+    "forgot": {
+      "link": "Forgot your password?",
+      "title": "Reset password",
+      "intro": "Enter your email and we will send you a code.",
+      "send": "Send code",
+      "sent": "If there is an account for {{email}}, we sent it a 6-digit code. Check your spam folder too.",
+      "code": "Code",
+      "newPassword": "New password (min. 6 characters)",
+      "save": "Save new password",
+      "resend": "Send another code",
+      "done": "Password updated. You can sign in now.",
+      "back": "Back to sign in",
+      "needEmail": "Enter your email.",
+      "needFields": "Enter the code and a password of at least 6 characters."
+    },
     "signIn": "Sign In",
     "tagline": "Train. Track. Progress.",
     "email": "Email",
@@ -28,6 +43,21 @@ export const auth = {
     }
   },
   es: {
+    "forgot": {
+      "link": "¿Olvidaste tu contraseña?",
+      "title": "Restablecer contraseña",
+      "intro": "Escribe tu correo y te enviaremos un código.",
+      "send": "Enviar código",
+      "sent": "Si existe una cuenta con {{email}}, le hemos enviado un código de 6 dígitos. Revisa también el spam.",
+      "code": "Código",
+      "newPassword": "Nueva contraseña (mín. 6 caracteres)",
+      "save": "Guardar contraseña",
+      "resend": "Enviar otro código",
+      "done": "Contraseña actualizada. Ya puedes iniciar sesión.",
+      "back": "Volver a iniciar sesión",
+      "needEmail": "Escribe tu correo.",
+      "needFields": "Escribe el código y una contraseña de al menos 6 caracteres."
+    },
     "signIn": "Iniciar sesión",
     "tagline": "Entrena. Registra. Progresa.",
     "email": "Correo electrónico",
@@ -56,6 +86,21 @@ export const auth = {
     }
   },
   pt: {
+    "forgot": {
+      "link": "Esqueceu sua senha?",
+      "title": "Redefinir senha",
+      "intro": "Digite seu e-mail e enviaremos um código.",
+      "send": "Enviar código",
+      "sent": "Se houver uma conta para {{email}}, enviamos um código de 6 dígitos. Verifique também o spam.",
+      "code": "Código",
+      "newPassword": "Nova senha (mín. 6 caracteres)",
+      "save": "Salvar nova senha",
+      "resend": "Enviar outro código",
+      "done": "Senha atualizada. Agora você pode entrar.",
+      "back": "Voltar ao login",
+      "needEmail": "Digite seu e-mail.",
+      "needFields": "Digite o código e uma senha com pelo menos 6 caracteres."
+    },
     "signIn": "Entrar",
     "tagline": "Treine. Registre. Evolua.",
     "email": "E-mail",
@@ -84,6 +129,21 @@ export const auth = {
     }
   },
   de: {
+    "forgot": {
+      "link": "Passwort vergessen?",
+      "title": "Passwort zurücksetzen",
+      "intro": "Gib deine E-Mail ein und wir senden dir einen Code.",
+      "send": "Code senden",
+      "sent": "Falls es ein Konto für {{email}} gibt, haben wir einen 6-stelligen Code gesendet. Sieh auch im Spam-Ordner nach.",
+      "code": "Code",
+      "newPassword": "Neues Passwort (mind. 6 Zeichen)",
+      "save": "Neues Passwort speichern",
+      "resend": "Neuen Code senden",
+      "done": "Passwort geändert. Du kannst dich jetzt anmelden.",
+      "back": "Zurück zur Anmeldung",
+      "needEmail": "Gib deine E-Mail ein.",
+      "needFields": "Gib den Code und ein Passwort mit mindestens 6 Zeichen ein."
+    },
     "signIn": "Anmelden",
     "tagline": "Trainieren. Tracken. Fortschritt.",
     "email": "E-Mail",
@@ -112,6 +172,21 @@ export const auth = {
     }
   },
   fr: {
+    "forgot": {
+      "link": "Mot de passe oublié ?",
+      "title": "Réinitialiser le mot de passe",
+      "intro": "Saisis ton e-mail et nous t’enverrons un code.",
+      "send": "Envoyer le code",
+      "sent": "S’il existe un compte pour {{email}}, nous avons envoyé un code à 6 chiffres. Vérifie aussi les spams.",
+      "code": "Code",
+      "newPassword": "Nouveau mot de passe (6 caractères min.)",
+      "save": "Enregistrer le mot de passe",
+      "resend": "Envoyer un autre code",
+      "done": "Mot de passe mis à jour. Tu peux te connecter.",
+      "back": "Retour à la connexion",
+      "needEmail": "Saisis ton e-mail.",
+      "needFields": "Saisis le code et un mot de passe d’au moins 6 caractères."
+    },
     "signIn": "Se connecter",
     "tagline": "T'entraîner. Suivre. Progresser.",
     "email": "E-mail",

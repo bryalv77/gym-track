@@ -23,6 +23,7 @@ import { authStateChanged } from '../store/slices/authSlice';
 import { fetchProfile, listenToAuth } from '../services/auth';
 import { DataSync } from '../store/DataSync';
 import { GuestCodeScreen } from '../screens/GuestCodeScreen';
+import { ForgotPasswordScreen } from '../screens/ForgotPasswordScreen';
 import { GuestProfileScreen } from '../screens/member/GuestProfileScreen';
 import { clearGuest, guestProfile, importSoloRoutines, isSelfCoached, loadGuest } from '../services/guest';
 import { saveRoutine } from '../services/routines';
@@ -48,6 +49,7 @@ function AuthNavigator() {
       <AuthStack.Screen name="Login" component={LoginScreen} />
       <AuthStack.Screen name="SignUp" component={SignUpScreen} />
       <AuthStack.Screen name="GuestCode" component={GuestCodeScreen} />
+      <AuthStack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
     </AuthStack.Navigator>
   );
 }

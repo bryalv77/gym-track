@@ -35,7 +35,7 @@ async function main() {
   for (const stmt of statements) {
     await sql.query(stmt);
   }
-  console.log('Migration complete! All 9 tables and indexes are ready.');
+  console.log('Migration complete! All 10 tables and indexes are ready.');
 }
 
 main().catch((err) => {

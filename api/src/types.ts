@@ -6,6 +6,7 @@ export interface EnvBindings {
   TURNSTILE_SITE_KEY: string;
   TURNSTILE_SECRET_KEY: string;
   CORS_ORIGIN?: string;
+  EMAIL: SendEmail;
 }
 
 export interface AuthUser {

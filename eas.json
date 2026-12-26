@@ -9,7 +9,8 @@
       "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_API_URL": "https://gym-track-api.bryalv77.workers.dev"
-      }
+      },
+      "pnpm": "12.18.0"
     }
   },
   "submit": {

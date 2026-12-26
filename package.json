@@ -60,5 +60,11 @@
     "release:ios": "scripts/release-ios.sh"
   },
   "private": true,
-  "packageManager": "pnpm@8.15.6"
+  "packageManager": "pnpm@12.18.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error"
+    }
+  }
 }

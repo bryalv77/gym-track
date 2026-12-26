@@ -63,9 +63,9 @@ src/
    ```
 5. Deploy to Cloudflare Workers free tier:
    ```bash
-   npx wrangler secret put DATABASE_URL
-   npx wrangler secret put JWT_SECRET
-   npx wrangler secret put TURNSTILE_SECRET_KEY   # site key lives in wrangler.toml
+   pnpm exec wrangler secret put DATABASE_URL
+   pnpm exec wrangler secret put JWT_SECRET
+   pnpm exec wrangler secret put TURNSTILE_SECRET_KEY   # site key lives in wrangler.toml
    pnpm api:deploy
    ```
 

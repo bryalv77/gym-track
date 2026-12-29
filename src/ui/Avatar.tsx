@@ -5,7 +5,7 @@ import { AppText } from './Text';
 
 function palette(colors: ThemeColors): string[] {
   return [
-    colors.systemBlue,
+    colors.accent,
     colors.systemGreen,
     colors.systemOrange,
     colors.systemPurple,

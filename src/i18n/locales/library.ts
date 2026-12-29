@@ -21,9 +21,9 @@ export const library = {
     "emptyMessage": "Create the gym's exercise collection. Add an image, GIF or video showing how to perform each one.",
     "tapToEdit": "Tap an exercise to edit its metrics or demo media.",
     "newExercise": "New Exercise",
-    "badgeImg": "IMG",
+    "badgeImg": "Img",
     "suggested": "Suggested",
-    "badgeVideo": "VIDEO",
+    "badgeVideo": "Video",
     "metricLabels": {
       "sets": "sets",
       "reps": "reps",
@@ -41,7 +41,7 @@ export const library = {
       "name": "Name",
       "namePlaceholder": "e.g. Bench Press",
       "typeHeader": "TYPE — determines the metrics coaches set per member",
-      "metrics": "METRICS",
+      "metrics": "Metrics",
       "label": "Label",
       "unit": "Unit",
       "default": "Default",
@@ -51,7 +51,7 @@ export const library = {
       "imageUrl": "Image / GIF URL (optional)",
       "videoUrl": "Video URL (optional, YouTube…)",
       "met": "Intensity MET (optional, for calorie estimate)",
-      "metPlaceholder": "Strength ≈ 5 · Cardio ≈ 7 · Elite ≈ 10+",
+      "metPlaceholder": "Strength ≈ 5, Cardio ≈ 7, Elite ≈ 10+",
       "description": "How to perform it (optional)",
       "descriptionPlaceholder": "Technique cues, tempo, breathing…",
       "errors": {
@@ -61,7 +61,9 @@ export const library = {
       }
     },
     "media": {
-      "watchDemo": "Watch demo video"
+      "watchDemo": "Watch demo video",
+      "credit": "Illustration: Everkinetic / Bryl Lim, CC BY-SA 4.0",
+      "creditEverkinetic": "Illustration: Everkinetic, CC BY-SA 4.0"
     },
     "photo": {
       "processFailed": "Could not process the selected image.",
@@ -92,9 +94,9 @@ export const library = {
     "emptyMessage": "Crea la colección de ejercicios del gimnasio. Añade una imagen, GIF o vídeo que muestre cómo hacer cada uno.",
     "tapToEdit": "Toca un ejercicio para editar sus métricas o su material de demostración.",
     "newExercise": "Nuevo ejercicio",
-    "badgeImg": "IMG",
+    "badgeImg": "Img",
     "suggested": "Sugeridos",
-    "badgeVideo": "VÍDEO",
+    "badgeVideo": "Vídeo",
     "metricLabels": {
       "sets": "series",
       "reps": "reps",
@@ -112,7 +114,7 @@ export const library = {
       "name": "Nombre",
       "namePlaceholder": "p. ej. Press de banca",
       "typeHeader": "TIPO — determina las métricas que los entrenadores fijan por miembro",
-      "metrics": "MÉTRICAS",
+      "metrics": "Métricas",
       "label": "Etiqueta",
       "unit": "Unidad",
       "default": "Por defecto",
@@ -122,7 +124,7 @@ export const library = {
       "imageUrl": "URL de imagen / GIF (opcional)",
       "videoUrl": "URL de vídeo (opcional, YouTube…)",
       "met": "Intensidad MET (opcional, para estimar calorías)",
-      "metPlaceholder": "Fuerza ≈ 5 · Cardio ≈ 7 · Élite ≈ 10+",
+      "metPlaceholder": "Fuerza ≈ 5, Cardio ≈ 7, Élite ≈ 10+",
       "description": "Cómo se hace (opcional)",
       "descriptionPlaceholder": "Indicaciones de técnica, tempo, respiración…",
       "errors": {
@@ -132,7 +134,9 @@ export const library = {
       }
     },
     "media": {
-      "watchDemo": "Ver vídeo de demostración"
+      "watchDemo": "Ver vídeo de demostración",
+      "credit": "Ilustración: Everkinetic / Bryl Lim, CC BY-SA 4.0",
+      "creditEverkinetic": "Ilustración: Everkinetic, CC BY-SA 4.0"
     },
     "photo": {
       "processFailed": "No se pudo procesar la imagen seleccionada.",
@@ -163,9 +167,9 @@ export const library = {
     "emptyMessage": "Crie a coleção de exercícios da academia. Adicione uma imagem, GIF ou vídeo mostrando como fazer cada um.",
     "tapToEdit": "Toque em um exercício para editar suas métricas ou mídia de demonstração.",
     "newExercise": "Novo exercício",
-    "badgeImg": "IMG",
+    "badgeImg": "Img",
     "suggested": "Sugeridos",
-    "badgeVideo": "VÍDEO",
+    "badgeVideo": "Vídeo",
     "metricLabels": {
       "sets": "séries",
       "reps": "reps",
@@ -183,7 +187,7 @@ export const library = {
       "name": "Nome",
       "namePlaceholder": "ex.: Supino reto",
       "typeHeader": "TIPO — define as métricas que os treinadores configuram por membro",
-      "metrics": "MÉTRICAS",
+      "metrics": "Métricas",
       "label": "Rótulo",
       "unit": "Unidade",
       "default": "Padrão",
@@ -193,7 +197,7 @@ export const library = {
       "imageUrl": "URL de imagem / GIF (opcional)",
       "videoUrl": "URL de vídeo (opcional, YouTube…)",
       "met": "Intensidade MET (opcional, para estimar calorias)",
-      "metPlaceholder": "Força ≈ 5 · Cardio ≈ 7 · Elite ≈ 10+",
+      "metPlaceholder": "Força ≈ 5, Cardio ≈ 7, Elite ≈ 10+",
       "description": "Como executar (opcional)",
       "descriptionPlaceholder": "Dicas de técnica, ritmo, respiração…",
       "errors": {
@@ -203,7 +207,9 @@ export const library = {
       }
     },
     "media": {
-      "watchDemo": "Assistir ao vídeo de demonstração"
+      "watchDemo": "Assistir ao vídeo de demonstração",
+      "credit": "Ilustração: Everkinetic / Bryl Lim, CC BY-SA 4.0",
+      "creditEverkinetic": "Ilustração: Everkinetic, CC BY-SA 4.0"
     },
     "photo": {
       "processFailed": "Não foi possível processar a imagem selecionada.",
@@ -234,9 +240,9 @@ export const library = {
     "emptyMessage": "Erstelle die Übungssammlung des Studios. Füge ein Bild, GIF oder Video hinzu, das zeigt, wie jede Übung ausgeführt wird.",
     "tapToEdit": "Tippe auf eine Übung, um ihre Werte oder Demo-Medien zu bearbeiten.",
     "newExercise": "Neue Übung",
-    "badgeImg": "BILD",
+    "badgeImg": "Bild",
     "suggested": "Empfohlen",
-    "badgeVideo": "VIDEO",
+    "badgeVideo": "Video",
     "metricLabels": {
       "sets": "Sätze",
       "reps": "Wdh.",
@@ -254,7 +260,7 @@ export const library = {
       "name": "Name",
       "namePlaceholder": "z. B. Bankdrücken",
       "typeHeader": "TYP — bestimmt die Werte, die Trainer pro Mitglied festlegen",
-      "metrics": "WERTE",
+      "metrics": "Werte",
       "label": "Bezeichnung",
       "unit": "Einheit",
       "default": "Standard",
@@ -264,7 +270,7 @@ export const library = {
       "imageUrl": "Bild-/GIF-URL (optional)",
       "videoUrl": "Video-URL (optional, YouTube…)",
       "met": "Intensität MET (optional, für Kalorienschätzung)",
-      "metPlaceholder": "Kraft ≈ 5 · Cardio ≈ 7 · Elite ≈ 10+",
+      "metPlaceholder": "Kraft ≈ 5, Cardio ≈ 7, Elite ≈ 10+",
       "description": "Ausführung (optional)",
       "descriptionPlaceholder": "Technikhinweise, Tempo, Atmung…",
       "errors": {
@@ -274,7 +280,9 @@ export const library = {
       }
     },
     "media": {
-      "watchDemo": "Demo-Video ansehen"
+      "watchDemo": "Demo-Video ansehen",
+      "credit": "Illustration: Everkinetic / Bryl Lim, CC BY-SA 4.0",
+      "creditEverkinetic": "Illustration: Everkinetic, CC BY-SA 4.0"
     },
     "photo": {
       "processFailed": "Das ausgewählte Bild konnte nicht verarbeitet werden.",
@@ -305,9 +313,9 @@ export const library = {
     "emptyMessage": "Crée la collection d'exercices de la salle. Ajoute une image, un GIF ou une vidéo montrant comment réaliser chacun.",
     "tapToEdit": "Touche un exercice pour modifier ses métriques ou son média de démonstration.",
     "newExercise": "Nouvel exercice",
-    "badgeImg": "IMG",
+    "badgeImg": "Img",
     "suggested": "Suggérés",
-    "badgeVideo": "VIDÉO",
+    "badgeVideo": "Vidéo",
     "metricLabels": {
       "sets": "séries",
       "reps": "répétitions",
@@ -325,7 +333,7 @@ export const library = {
       "name": "Nom",
       "namePlaceholder": "p. ex. Développé couché",
       "typeHeader": "TYPE — détermine les métriques que les coachs définissent pour chaque membre",
-      "metrics": "MÉTRIQUES",
+      "metrics": "Métriques",
       "label": "Libellé",
       "unit": "Unité",
       "default": "Par défaut",
@@ -335,7 +343,7 @@ export const library = {
       "imageUrl": "URL de l'image / du GIF (facultatif)",
       "videoUrl": "URL de la vidéo (facultatif, YouTube…)",
       "met": "Intensité MET (facultatif, pour l'estimation des calories)",
-      "metPlaceholder": "Force ≈ 5 · Cardio ≈ 7 · Élite ≈ 10+",
+      "metPlaceholder": "Force ≈ 5, Cardio ≈ 7, Élite ≈ 10+",
       "description": "Comment l'exécuter (facultatif)",
       "descriptionPlaceholder": "Conseils de technique, tempo, respiration…",
       "errors": {
@@ -345,7 +353,9 @@ export const library = {
       }
     },
     "media": {
-      "watchDemo": "Voir la vidéo de démonstration"
+      "watchDemo": "Voir la vidéo de démonstration",
+      "credit": "Illustration : Everkinetic / Bryl Lim, CC BY-SA 4.0",
+      "creditEverkinetic": "Illustration : Everkinetic, CC BY-SA 4.0"
     },
     "photo": {
       "processFailed": "Impossible de traiter l'image sélectionnée.",

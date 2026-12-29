@@ -2,11 +2,11 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { radius, useTheme } from '../theme';
 
-/** Rounded progress track (iOS-style). */
+/** Thin progress track. */
 export function ProgressBar({
   progress,
   color,
-  height = 8,
+  height = 6,
 }: {
   progress: number;
   color?: string;
@@ -19,7 +19,7 @@ export function ProgressBar({
       <View
         style={{
           width: `${clamped * 100}%`,
-          backgroundColor: color ?? colors.systemBlue,
+          backgroundColor: color ?? colors.accent,
           borderRadius: radius.pill,
         }}
       />

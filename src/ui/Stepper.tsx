@@ -121,9 +121,9 @@ export function Stepper({
         style={[
           styles.control,
           {
-            backgroundColor: colors.systemGray5,
-            borderWidth: StyleSheet.hairlineWidth,
-            borderColor: colors.separator,
+            backgroundColor: colors.surface,
+            borderWidth: 1,
+            borderColor: colors.separatorSolid,
           },
         ]}
       >

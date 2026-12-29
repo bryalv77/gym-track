@@ -3,7 +3,8 @@ import { Pressable, StyleSheet } from 'react-native';
 import { radius, useTheme, pressedOpacity } from '../theme';
 import { AppText } from './Text';
 
-/** Toggleable capsule used for filters and pickers. */
+/** Toggleable bordered chip used for filters and pickers; the selected one
+ *  fills with the primary color. Weight never changes on selection. */
 export function Chip({
   label,
   selected = false,
@@ -27,14 +28,17 @@ export function Chip({
       accessibilityLabel={onPress ? label : undefined}
       style={({ pressed }) => [
         styles.chip,
-        { backgroundColor: selected ? colors.systemBlue : colors.fill },
+        {
+          backgroundColor: selected ? colors.primary : 'transparent',
+          borderColor: selected ? colors.primary : colors.separatorSolid,
+        },
         (pressed || disabled) && { opacity: pressedOpacity },
       ]}
     >
       <AppText
         style={{
           fontSize: 13,
-          fontWeight: '600',
+          fontWeight: '500',
           color: selected ? colors.onAccent : colors.secondaryLabel,
         }}
       >
@@ -46,10 +50,11 @@ export function Chip({
 
 const styles = StyleSheet.create({
   chip: {
-    minHeight: 32,
-    paddingVertical: 5,
-    paddingHorizontal: 12,
-    borderRadius: radius.pill,
+    minHeight: 30,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: radius.md,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },

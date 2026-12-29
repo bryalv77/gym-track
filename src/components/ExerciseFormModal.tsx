@@ -291,7 +291,7 @@ export function ExerciseFormModal({
               </View>
             </View>
           ))}
-          <Button label={t('library.form.addMetric')} variant="gray" size="sm" icon="add" onPress={addField} />
+          <Button label={t('library.form.addMetric')} variant="outline" size="sm" icon="add" onPress={addField} />
         </View>
 
         <TextField

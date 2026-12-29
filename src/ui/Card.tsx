@@ -13,13 +13,20 @@ export function Card({
 }) {
   const { colors } = useTheme();
   return (
-    <View style={[styles.card, { backgroundColor: colors.surface }, padded && styles.padded, style]}>
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: colors.surface, borderColor: colors.separatorSolid },
+        padded && styles.padded,
+        style,
+      ]}
+    >
       {children}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.xl },
+  card: { borderRadius: radius.xl, borderWidth: 1 },
   padded: { padding: 16 },
 });

@@ -363,7 +363,7 @@ function IconButton({
       accessibilityLabel={label}
       style={[styles.iconButton, disabled && { opacity: disabledOpacity }]}
     >
-      <Ionicons name={name} size={20} color={color ?? colors.systemBlue} />
+      <Ionicons name={name} size={20} color={color ?? colors.accent} />
     </Pressable>
   );
 }

@@ -4,12 +4,12 @@ import { useTheme, disabledOpacity, radius } from '../theme';
 import { AppText } from './Text';
 import { Ionicons, type IconName } from './icons';
 
-/** iOS inset-grouped list container (like the Settings app). */
+/** Bordered list container (shadcn Card); rows are divided by hairlines. */
 export function ListGroup({ children }: { children: React.ReactNode }) {
   const { colors } = useTheme();
   const items = React.Children.toArray(children).filter(React.isValidElement);
   return (
-    <View style={[styles.group, { backgroundColor: colors.surface }]}>
+    <View style={[styles.group, { backgroundColor: colors.surface, borderColor: colors.separatorSolid }]}>
       {items.map((child, index) => (
         <React.Fragment key={index}>
           {index > 0 ? <View style={[styles.separator, { backgroundColor: colors.separator }]} /> : null}
@@ -76,10 +76,10 @@ export function ListRow({
         <View
           style={[
             styles.iconBox,
-            { backgroundColor: icon.background ?? colors.blueTint },
+            { backgroundColor: icon.background ?? colors.fill },
           ]}
         >
-          <Ionicons name={icon.name} size={17} color={icon.color ?? colors.systemBlue} />
+          <Ionicons name={icon.name} size={16} color={icon.color ?? colors.secondaryLabel} />
         </View>
       ) : null}
       {leading}
@@ -126,19 +126,19 @@ export function ListRow({
 }
 
 const styles = StyleSheet.create({
-  group: { borderRadius: radius.md, overflow: 'hidden' },
+  group: { borderRadius: radius.lg, borderWidth: 1, overflow: 'hidden' },
   separator: { height: StyleSheet.hairlineWidth, marginLeft: 16 },
-  header: { marginLeft: 32, marginBottom: 7, marginTop: 8 },
-  footer: { marginHorizontal: 32, marginTop: 7 },
+  header: { marginBottom: 6, marginTop: 4 },
+  footer: { marginTop: 6 },
   row: {
     minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     paddingHorizontal: 16,
-    paddingVertical: 11,
+    paddingVertical: 10,
   },
-  iconBox: { width: 29, height: 29, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  iconBox: { width: 28, height: 28, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   texts: { flex: 1, gap: 2 },
   dimmed: { opacity: disabledOpacity },
 });

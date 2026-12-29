@@ -131,7 +131,7 @@ export function GuestProfileScreen() {
       <ListGroup>
         <ListRow
           title={t('guest.profile.createAccount')}
-          icon={{ name: 'person-add-outline', color: colors.systemBlue }}
+          icon={{ name: 'person-add-outline', color: colors.accent }}
           chevron
           onPress={() => dispatch(authStateChanged({ profile: null }))}
         />

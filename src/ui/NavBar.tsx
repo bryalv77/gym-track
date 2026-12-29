@@ -16,7 +16,7 @@ export interface NavBarProps {
   rightDisabled?: boolean;
 }
 
-/** iOS navigation bar, theme-aware. */
+/** Navigation bar, theme-aware. Text actions use the accent color. */
 export function NavBar({
   title,
   subtitle,
@@ -39,8 +39,8 @@ export function NavBar({
             accessibilityRole="button"
             accessibilityLabel={backLabel ?? 'Back'}
           >
-            <Ionicons name="chevron-back" size={22} color={colors.systemBlue} />
-            {backLabel ? <AppText color={colors.systemBlue} style={styles.actionText}>{backLabel}</AppText> : null}
+            <Ionicons name="chevron-back" size={22} color={colors.accent} />
+            {backLabel ? <AppText color={colors.accent} style={styles.actionText}>{backLabel}</AppText> : null}
           </Pressable>
         ) : (
           <View style={{ width: 16 }} />
@@ -62,7 +62,7 @@ export function NavBar({
             accessibilityState={{ disabled: Boolean(rightDisabled) }}
             accessibilityLabel={rightLabel}
           >
-            <AppText style={[styles.actionText, { color: colors.systemBlue }, rightDisabled && { opacity: disabledOpacity }]}>
+            <AppText style={[styles.actionText, { color: colors.accent }, rightDisabled && { opacity: disabledOpacity }]}>
               {rightLabel}
             </AppText>
           </Pressable>
@@ -89,7 +89,7 @@ export function NavBar({
 const styles = StyleSheet.create({
   bar: { minHeight: 44, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4 },
   sideButton: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, minHeight: 44 },
-  actionText: { fontSize: 17 },
+  actionText: { fontSize: 15, fontWeight: '500' },
   compactTitle: { flex: 1, textAlign: 'center' },
   largeWrap: { paddingHorizontal: 16, paddingTop: 2, paddingBottom: 8, gap: 2 },
 });

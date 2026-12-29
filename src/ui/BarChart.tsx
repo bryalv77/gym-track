@@ -25,7 +25,7 @@ export function BarChart({
   baseline?: 'zero' | 'min';
 }) {
   const { colors } = useTheme();
-  const bar = barColor ?? colors.systemBlue;
+  const bar = barColor ?? colors.accent;
   const highlight = highlightColor ?? colors.systemGreen;
   const values = data.map((item) => item.value);
   const max = Math.max(1, ...values);

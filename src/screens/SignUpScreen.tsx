@@ -181,7 +181,7 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
         ) : null}
         <Button label={t('auth.createAccount')} onPress={handleSignUp} loading={loading} />
         {role === 'member' ? (
-          <View style={[styles.noteBox, { backgroundColor: colors.blueTint }]}>
+          <View style={[styles.noteBox, { backgroundColor: colors.accentTint }]}>
             <AppText variant="footnote" color={colors.secondaryLabel}>
               {t('auth.coachSeesNote')}
             </AppText>

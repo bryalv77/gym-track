@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { radius, useTheme } from '../theme';
 import { Ionicons } from './icons';
 
-/** iOS-style capsule search box with a magnifier and a clear button. */
+/** Bordered search input with a magnifier and a clear button. */
 export function SearchField({
   value,
   onChangeText,
@@ -18,7 +18,10 @@ export function SearchField({
   const { t } = useTranslation();
   return (
     <View
-      style={[styles.container, { backgroundColor: colors.fill }]}
+      style={[
+        styles.container,
+        { backgroundColor: colors.surface, borderColor: colors.separatorSolid },
+      ]}
       accessibilityRole="search"
     >
       <Ionicons name="search" size={16} color={colors.secondaryLabel} />
@@ -51,10 +54,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    minHeight: 38,
+    minHeight: 40,
     paddingVertical: 6,
     borderRadius: radius.md,
+    borderWidth: 1,
     paddingHorizontal: 10,
   },
-  input: { flex: 1, fontSize: 16, padding: 0 },
+  input: { flex: 1, fontSize: 15, padding: 0 },
 });

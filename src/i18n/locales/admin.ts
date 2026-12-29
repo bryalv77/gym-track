@@ -19,7 +19,7 @@ export const admin = {
     },
     users: {
       title: 'Users',
-      subtitle: '{{members}} members · {{coaches}} coaches · {{admins}} admins',
+      subtitle: '{{members}} members, {{coaches}} coaches, {{admins}} admins',
       searchPlaceholder: 'Search name or email',
       filterAll: 'All',
       filterMembers: 'Members',
@@ -76,7 +76,7 @@ export const admin = {
     },
     users: {
       title: 'Usuarios',
-      subtitle: '{{members}} miembros · {{coaches}} entrenadores · {{admins}} admins',
+      subtitle: '{{members}} miembros, {{coaches}} entrenadores, {{admins}} admins',
       searchPlaceholder: 'Buscar nombre o correo',
       filterAll: 'Todos',
       filterMembers: 'Miembros',
@@ -133,7 +133,7 @@ export const admin = {
     },
     users: {
       title: 'Usuários',
-      subtitle: '{{members}} membros · {{coaches}} treinadores · {{admins}} admins',
+      subtitle: '{{members}} membros, {{coaches}} treinadores, {{admins}} admins',
       searchPlaceholder: 'Buscar nome ou e-mail',
       filterAll: 'Todos',
       filterMembers: 'Membros',
@@ -190,7 +190,7 @@ export const admin = {
     },
     users: {
       title: 'Nutzer',
-      subtitle: '{{members}} Mitglieder · {{coaches}} Coaches · {{admins}} Admins',
+      subtitle: '{{members}} Mitglieder, {{coaches}} Coaches, {{admins}} Admins',
       searchPlaceholder: 'Name oder E-Mail suchen',
       filterAll: 'Alle',
       filterMembers: 'Mitglieder',
@@ -247,7 +247,7 @@ export const admin = {
     },
     users: {
       title: 'Utilisateurs',
-      subtitle: '{{members}} membres · {{coaches}} coachs · {{admins}} admins',
+      subtitle: '{{members}} membres, {{coaches}} coachs, {{admins}} admins',
       searchPlaceholder: 'Rechercher un nom ou un e-mail',
       filterAll: 'Tous',
       filterMembers: 'Membres',

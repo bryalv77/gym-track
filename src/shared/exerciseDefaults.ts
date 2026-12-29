@@ -29,6 +29,8 @@ export interface DefaultExercise {
   order: number;
   text: Record<Lang, DefaultExerciseText>;
   videoUrl: string;
+  /** Animated illustration slug (assets/exercises or the workout-guide CDN). */
+  animation?: string;
   match: { has: string[][]; not: string[] };
   sets: number;
   reps: number;
@@ -67,6 +69,7 @@ export const DEFAULT_EXERCISES: DefaultExercise[] = [
       },
     },
     videoUrl: 'https://www.youtube.com/watch?v=5kyLUGVq_pk',
+    animation: 'incline-bench-press',
     match: {
       has: [
         ['inclinad', 'incline', 'schrag'],
@@ -109,6 +112,7 @@ export const DEFAULT_EXERCISES: DefaultExercise[] = [
       },
     },
     videoUrl: 'https://www.youtube.com/watch?v=fURsHPHgssI',
+    animation: 'one-arm-dumbbell-row',
     match: {
       has: [
         ['remo', 'row', 'remada', 'rudern'],
@@ -151,6 +155,7 @@ export const DEFAULT_EXERCISES: DefaultExercise[] = [
       },
     },
     videoUrl: 'https://www.youtube.com/watch?v=Jfp4b5Olc7A',
+    animation: 'bicep-curl',
     match: {
       has: [
         ['curl', 'rosca'],
@@ -193,6 +198,7 @@ export const DEFAULT_EXERCISES: DefaultExercise[] = [
       },
     },
     videoUrl: 'https://www.youtube.com/watch?v=4i6RTcFhrKc',
+    animation: 'deadlift',
     match: {
       has: [['peso muerto', 'deadlift', 'levantamiento terra', 'kreuzheben', 'souleve']],
       not: [
@@ -245,6 +251,7 @@ export const DEFAULT_EXERCISES: DefaultExercise[] = [
       },
     },
     videoUrl: 'https://www.youtube.com/watch?v=8PMjqgR8Wa8',
+    animation: 'squat',
     match: {
       has: [['sentadilla', 'squat', 'agachamento', 'kniebeuge']],
       not: [
@@ -304,6 +311,7 @@ export const DEFAULT_EXERCISES: DefaultExercise[] = [
       },
     },
     videoUrl: 'https://www.youtube.com/watch?v=tcHaHIQStsk',
+    animation: 'dumbbell-pullover',
     match: {
       has: [['pullover', 'pull over']],
       not: ['polea', 'cable', 'barra', 'barbell', 'maquina', 'machine'],

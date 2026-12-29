@@ -40,7 +40,7 @@ export function selectExerciseById(
   return state.exercises.byId[id];
 }
 
-/** Human summary of assignment metrics, e.g. "3 sets · 9 reps · 80 kg". */
+/** Human summary of assignment metrics, e.g. "3 sets, 9 reps, 80 kg". */
 export function formatMetrics(
   fields: MetricField[],
   metrics: Record<string, number>,
@@ -51,5 +51,5 @@ export function formatMetrics(
       if (field.unit.length > 0) return `${value ?? '—'} ${field.unit}`;
       return `${value ?? '—'} ${metricLabel(field)}`.trim();
     })
-    .join(' · ');
+    .join(', ');
 }

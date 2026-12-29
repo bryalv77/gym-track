@@ -131,7 +131,7 @@ export function RootNavigator() {
       ...DefaultTheme,
       colors: {
         ...DefaultTheme.colors,
-        primary: colors.systemBlue,
+        primary: colors.accent,
         background: colors.background,
         card: colors.surface,
         text: colors.label,

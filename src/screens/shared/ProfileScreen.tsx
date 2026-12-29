@@ -164,7 +164,7 @@ export function ProfileScreen() {
               <View
                 style={[
                   styles.cameraBadge,
-                  { backgroundColor: colors.systemBlue, borderColor: colors.surface },
+                  { backgroundColor: colors.accent, borderColor: colors.surface },
                 ]}
               >
                 {photoBusy ? (
@@ -181,7 +181,7 @@ export function ProfileScreen() {
               {profile.email}
             </AppText>
             <View style={styles.badgeRow}>
-              <Badge label={t(`profile.roles.${profile.role}`)} variant={profile.role === 'admin' ? 'orange' : profile.role === 'coach' ? 'blue' : 'green'} />
+              <Badge label={t(`profile.roles.${profile.role}`)} variant={profile.role === 'admin' ? 'orange' : profile.role === 'coach' ? 'accent' : 'green'} />
               {profile.gymId ? <Badge label={gymName} variant="neutral" /> : null}
             </View>
           </View>
@@ -204,7 +204,7 @@ export function ProfileScreen() {
                     {coach.email}
                   </AppText>
                   <View style={styles.badgeRow}>
-                    <Badge label={t('profile.roles.coach')} variant="blue" />
+                    <Badge label={t('profile.roles.coach')} variant="accent" />
                     {coach.gymId ? <Badge label={coachGymName} variant="neutral" /> : null}
                   </View>
                 </View>
@@ -327,6 +327,14 @@ export function ProfileScreen() {
       ) : null}
 
       <LegalLinks />
+      <AppText
+        variant="footnote"
+        color={colors.secondaryLabel}
+        align="center"
+        style={styles.freeNote}
+      >
+        {t('common.freeNote')}
+      </AppText>
     </Screen>
   );
 }
@@ -349,4 +357,5 @@ const styles = StyleSheet.create({
   sectionCard: { gap: 12 },
   coachCard: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   languageChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  freeNote: { marginTop: 12 },
 });

@@ -1,9 +1,9 @@
 {
-  "build": "1.0.0 (8)",
-  "checked_on": "2026-12-07",
+  "build": "1.0.0 (10)",
+  "checked_on": "2026-12-29",
   "enforce": false,
   "checks": {
-    "demo_account": "todo",
+    "demo_account": "pass",
     "live_backend": "pass",
     "review_notes": "pass",
     "screenshots_match_build": "pass",
@@ -12,8 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "review.demo@devalv.com seeded with workouts through 2027-01-21; password still to be entered in App Store Connect by the owner.",
+    "demo_account": "Member review.demo@devalv.com and coach coach.demo@devalv.com (same password) set in App Review Information; member seeded with workouts through 2027-01-21.",
     "account_deletion_device_test": "DELETE /api/users/:uid is live and covered by API tests; not yet tapped through on a real device.",
-    "iap_reachable_by_reviewer": "Fitlance is free with no in-app purchases or subscriptions."
+    "iap_reachable_by_reviewer": "Fitlance is free with no in-app purchases or subscriptions. Workout codes and coach codes are free sharing codes generated inside the app; nothing is sold or unlocked by payment anywhere in or outside the app.",
+    "screenshots_match_build": "Screenshots replaced on 2026-12-29 with the current UI (1206x2622 iPhone 6.1\", 2064x2752 iPad 12.9\").",
+    "review_notes": "Updated with the free business model and the free Workout code / Coach code explanation; version 1.0.0 (build 10) resubmitted for review on 2026-12-29."
   }
 }

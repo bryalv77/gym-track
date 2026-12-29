@@ -15,7 +15,7 @@ import { confirmAction } from '../utils/confirm';
 import { AppText } from './Text';
 import { Ionicons } from './icons';
 
-/** iOS form sheet: slides up from the bottom on native, centered card on web. */
+/** Bottom sheet on native, centered card on web; both carry a 1px border. */
 export function SheetModal({
   visible,
   onClose,
@@ -77,8 +77,12 @@ export function SheetModal({
           <View
             style={[
               styles.sheet,
-              { backgroundColor: colors.surface, maxHeight: maxSheetHeight },
-              isWeb && styles.sheetWeb,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.separatorSolid,
+                maxHeight: maxSheetHeight,
+              },
+              isWeb ? styles.sheetWeb : styles.sheetNative,
             ]}
           >
             {!isWeb ? <View style={[styles.grabber, { backgroundColor: colors.fillStrong }]} /> : null}
@@ -93,7 +97,7 @@ export function SheetModal({
                 accessibilityRole="button"
                 accessibilityLabel={t('common.cancel')}
               >
-                <Ionicons name="close" size={18} color={colors.systemGray} />
+                <Ionicons name="close" size={18} color={colors.secondaryLabel} />
               </Pressable>
             </View>
             <ScrollView style={styles.body} keyboardShouldPersistTaps="handled">
@@ -113,16 +117,17 @@ const styles = StyleSheet.create({
   backdropCenter: { justifyContent: 'center', alignItems: 'center', padding: 24 },
   avoid: { width: '100%', alignItems: 'center' },
   sheet: {
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
     width: '100%',
     alignSelf: 'center',
     paddingBottom: 16,
   },
-  sheetWeb: { borderRadius: radius.xl, maxWidth: 460 },
+  sheetNative: { borderTopWidth: 1 },
+  sheetWeb: { borderRadius: radius.xl, borderWidth: 1, maxWidth: 460 },
   grabber: { alignSelf: 'center', width: 36, height: 5, borderRadius: radius.pill, marginTop: 6 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 },
   close: { position: 'absolute', right: 12, top: 10, padding: 6 },
-  body: { paddingHorizontal: 20, flexShrink: 1, minHeight: 0 },
-  footer: { paddingHorizontal: 20, paddingTop: 16, gap: 10 },
+  body: { paddingHorizontal: 16, flexShrink: 1, minHeight: 0 },
+  footer: { paddingHorizontal: 16, paddingTop: 16, gap: 10 },
 });

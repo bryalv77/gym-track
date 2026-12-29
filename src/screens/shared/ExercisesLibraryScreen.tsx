@@ -151,7 +151,7 @@ function TypeSection({
   return (
     <View>
       <AppText variant="footnote" color={colors.secondaryLabel} style={styles.typeHeader}>
-        {(title ?? t(`library.types.${type}`)).toUpperCase()}
+        {(title ?? t(`library.types.${type}`))}
       </AppText>
       <ListGroup>
         {exercises.map((exercise) => (
@@ -160,12 +160,12 @@ function TypeSection({
             title={exerciseName(exercise)}
             subtitle={exercise.metricFields
               .map((field) => (field.unit ? `${metricLabel(field)} (${field.unit})` : metricLabel(field)))
-              .join(' · ')}
+              .join(', ')}
             icon={{ name: type === 'cardio' ? 'speedometer-outline' : 'barbell-outline' }}
             control={
               <View style={styles.mediaRow}>
                 {exercise.imageUrl ? <Badge label={t('library.badgeImg')} variant="neutral" /> : null}
-                {exercise.videoUrl ? <Badge label={t('library.badgeVideo')} variant="blue" /> : null}
+                {exercise.videoUrl ? <Badge label={t('library.badgeVideo')} variant="accent" /> : null}
               </View>
             }
             chevron
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   filters: { gap: 10, marginBottom: 12 },
   filterScroll: { flexDirection: 'row', gap: 8, paddingVertical: 2 },
   list: { gap: 4 },
-  typeHeader: { marginLeft: 32, marginBottom: 7, marginTop: 8 },
+  typeHeader: { marginBottom: 6, marginTop: 4 },
   newButton: { marginBottom: 12 },
   mediaRow: { flexDirection: 'row', gap: 6 },
 });

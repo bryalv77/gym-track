@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
-import { useTheme } from '../theme';
+import { radius, useTheme } from '../theme';
 import { AppText } from './Text';
 
-/** iOS segmented control with an animated sliding indicator. */
+/** Segmented tabs: a bordered muted track with a sliding raised segment. */
 export function SegmentedControl({
   options,
   selectedIndex,
@@ -28,7 +28,7 @@ export function SegmentedControl({
 
   return (
     <View
-      style={[styles.container, { backgroundColor: colors.fill }]}
+      style={[styles.container, { backgroundColor: colors.fill, borderColor: colors.separatorSolid }]}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       {width > 0 && options.length > 0 ? (
@@ -38,6 +38,7 @@ export function SegmentedControl({
             {
               width: width / options.length - 4,
               backgroundColor: colors.surface,
+              borderColor: colors.separatorSolid,
               transform: [{ translateX: position }],
             },
           ]}
@@ -57,7 +58,7 @@ export function SegmentedControl({
             <AppText
               style={{
                 fontSize: 13,
-                fontWeight: selected ? '600' : '400',
+                fontWeight: '500',
                 color: selected ? colors.label : colors.secondaryLabel,
               }}
             >
@@ -71,18 +72,20 @@ export function SegmentedControl({
 }
 
 const styles = StyleSheet.create({
-  container: { flexDirection: 'row', borderRadius: 9, padding: 2, minHeight: 36 },
+  container: {
+    flexDirection: 'row',
+    borderRadius: radius.md,
+    borderWidth: 1,
+    padding: 2,
+    minHeight: 34,
+  },
   indicator: {
     position: 'absolute',
     top: 2,
     bottom: 2,
     left: 2,
-    borderRadius: 7,
-    shadowColor: '#000',
-    shadowOpacity: 0.12,
-    shadowRadius: 2,
-    shadowOffset: { width: 0, height: 1 },
-    elevation: 1,
+    borderRadius: radius.sm,
+    borderWidth: 1,
   },
   segment: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, zIndex: 1 },
 });

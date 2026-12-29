@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../theme';
 import { AppText } from './Text';
 
-/** iOS-style tab bar: themed surface, hairline top border, blue active tint. */
+/** Bottom tabs: themed surface, hairline top border, active tab in the
+ *  foreground color. Weight never changes on selection. */
 export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -29,8 +30,8 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
         const label = typeof options.tabBarLabel === 'string' ? options.tabBarLabel : t(`common.tabs.${route.name}`, route.name);
         const icon = options.tabBarIcon?.({
           focused,
-          color: focused ? colors.systemBlue : colors.tabBarInactive,
-          size: 24,
+          color: focused ? colors.label : colors.tabBarInactive,
+          size: 22,
         });
         const onPress = () => {
           const event = navigation.emit({
@@ -54,9 +55,9 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
             {icon}
             <AppText
               style={{
-                fontSize: 10,
-                fontWeight: focused ? '600' : '500',
-                color: focused ? colors.systemBlue : colors.tabBarInactive,
+                fontSize: 11,
+                fontWeight: '500',
+                color: focused ? colors.label : colors.tabBarInactive,
               }}
             >
               {label}

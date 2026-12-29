@@ -81,7 +81,7 @@ export function GymsScreen() {
                 <ListRow
                   key={gym.id}
                   title={gym.name}
-                  subtitle={`${t('admin.gyms.coaches', { count: counts.coaches })} · ${t('admin.gyms.members', { count: counts.members })}`}
+                  subtitle={`${t('admin.gyms.coaches', { count: counts.coaches })}, ${t('admin.gyms.members', { count: counts.members })}`}
                   icon={{ name: 'business-outline', color: colors.systemTeal }}
                   chevron
                   onPress={() => {

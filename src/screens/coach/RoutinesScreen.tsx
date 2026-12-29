@@ -93,7 +93,7 @@ export function RoutinesScreen() {
                     const exercise = exercisesById[item.exerciseId];
                     return exercise ? exerciseName(exercise) : '—';
                   })
-                  .join(' · ')}
+                  .join(', ')}
                 value={t('routines.exerciseCount', { count: routine.items.length })}
                 icon={{ name: 'albums-outline', color: colors.systemIndigo }}
                 chevron

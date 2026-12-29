@@ -111,12 +111,12 @@ function UserRow({ uid, onEdit }: { uid: string; onEdit: () => void }) {
     user.role === 'admin' ? (
       <Badge label={t('admin.roles.admin')} variant="orange" />
     ) : user.role === 'coach' ? (
-      <Badge label={t('admin.roles.coach')} variant="blue" />
+      <Badge label={t('admin.roles.coach')} variant="accent" />
     ) : null;
   return (
     <ListRow
       title={user.name}
-      subtitle={user.role === 'admin' ? user.email : `${user.email} · ${gymName}`}
+      subtitle={user.role === 'admin' ? user.email : `${user.email}, ${gymName}`}
       leading={<Avatar name={user.name} size={40} photoUrl={user.photoData} />}
       control={roleBadge}
       chevron

@@ -307,12 +307,12 @@ export function TodayScreen() {
           </View>
           <ProgressBar
             progress={doneCount / assignments.length}
-            color={allDone ? colors.systemGreen : colors.systemBlue}
+            color={allDone ? colors.systemGreen : colors.accent}
           />
           <View style={styles.kcalRow}>
             <Ionicons name="flame" size={16} color={colors.systemOrange} />
             <AppText variant="footnote" color={colors.secondaryLabel}>
-              ≈ <AppText variant="footnote" style={{ color: colors.systemOrange, fontWeight: '700' }}>
+              ≈ <AppText variant="footnote" style={{ color: colors.systemOrange, fontWeight: '600' }}>
                 {t('member.today.kcal', { kcal: burnedKcal })}
               </AppText>{' '}
               {t('member.today.burned', { count: doneCount })}
@@ -418,7 +418,7 @@ export function TodayScreen() {
                 accessibilityLabel={t('member.selfie.editA11y')}
                 style={({ pressed }) => [styles.selfieActionButton, pressed && styles.pressed]}
               >
-                <Ionicons name="pencil" size={20} color={colors.systemBlue} />
+                <Ionicons name="pencil" size={20} color={colors.accent} />
               </Pressable>
               <Pressable
                 onPress={handleDeleteSelfie}
@@ -438,11 +438,11 @@ export function TodayScreen() {
               }
               style={({ pressed }) => [
                 styles.selfieActionButton,
-                { backgroundColor: colors.blueTint },
+                { backgroundColor: colors.accentTint },
                 pressed && styles.pressed,
               ]}
             >
-              <Ionicons name="camera" size={20} color={colors.systemBlue} />
+              <Ionicons name="camera" size={20} color={colors.accent} />
             </Pressable>
           )}
         </View>
@@ -518,8 +518,8 @@ function WorkoutExerciseCard({
         }
       : {
           name: 'barbell-outline' as const,
-          color: colors.systemBlue,
-          background: colors.blueTint,
+          color: colors.accent,
+          background: colors.accentTint,
         };
   const name = (exercise ? exerciseName(exercise) : null) ?? t('member.today.exercise');
 
@@ -573,8 +573,8 @@ function WorkoutExerciseCard({
                   <AppText variant="title2" style={[tabularNums, styles.metricValue]}>
                     {value ?? '—'}
                   </AppText>
-                  <AppText variant="caption2" color={colors.secondaryLabel} style={styles.metricPillLabel}>
-                    {label.toUpperCase()}
+                  <AppText variant="caption2" color={colors.secondaryLabel}>
+                    {label}
                   </AppText>
                 </View>
               );
@@ -583,13 +583,8 @@ function WorkoutExerciseCard({
         ) : null}
 
         {assignment.notes ? (
-          <View
-            style={[
-              styles.coachNote,
-              { backgroundColor: colors.blueTint, borderLeftColor: colors.systemBlue },
-            ]}
-          >
-            <AppText variant="caption2" color={colors.systemBlue} style={styles.coachNoteLabel}>
+          <View style={[styles.coachNote, { backgroundColor: colors.accentTint }]}>
+            <AppText variant="caption2" color={colors.accent}>
               {t('member.today.coachNote')}
             </AppText>
             <AppText variant="subheadline">{assignment.notes}</AppText>
@@ -603,8 +598,12 @@ function WorkoutExerciseCard({
           </AppText>
           {doneAt ? (
             <>
-              <View style={[styles.metaDot, { backgroundColor: colors.systemGray2 }]} />
-              <Ionicons name="checkmark-circle" size={15} color={colors.systemGreen} />
+              <Ionicons
+                name="checkmark-circle"
+                size={15}
+                color={colors.systemGreen}
+                style={styles.metaDoneIcon}
+              />
               <AppText variant="footnote" color={colors.systemGreen} style={tabularNums}>
                 {doneAt}
               </AppText>
@@ -685,7 +684,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    borderWidth: 2,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -701,17 +700,14 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   metricValue: { letterSpacing: -0.5 },
-  metricPillLabel: { fontWeight: '700', letterSpacing: 0.5 },
   coachNote: {
-    borderLeftWidth: 3,
-    borderRadius: radius.sm,
+    borderRadius: radius.md,
     paddingVertical: 10,
     paddingHorizontal: 12,
     gap: 4,
   },
-  coachNoteLabel: { fontWeight: '700', letterSpacing: 0.5 },
   cardMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
-  metaDot: { width: 3, height: 3, borderRadius: 1.5, marginHorizontal: 2 },
+  metaDoneIcon: { marginLeft: 8 },
   selfieCard: { marginTop: 16 },
   selfieRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   selfieThumb: { width: 64, height: 64, borderRadius: radius.sm },

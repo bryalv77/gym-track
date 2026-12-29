@@ -2,6 +2,7 @@ export const common = {
   en: {
     search: 'Search',
     clearSearch: 'Clear search',
+    freeNote: 'Fitlance is free. No subscriptions or in-app purchases.',
     cancel: 'Cancel',
     delete: 'Delete',
     save: 'Save',
@@ -44,6 +45,7 @@ export const common = {
   es: {
     search: 'Buscar',
     clearSearch: 'Borrar búsqueda',
+    freeNote: 'Fitlance es gratis. Sin suscripciones ni compras dentro de la app.',
     cancel: 'Cancelar',
     delete: 'Eliminar',
     save: 'Guardar',
@@ -86,6 +88,7 @@ export const common = {
   pt: {
     search: 'Buscar',
     clearSearch: 'Limpar busca',
+    freeNote: 'O Fitlance é gratuito. Sem assinaturas ou compras no app.',
     cancel: 'Cancelar',
     delete: 'Excluir',
     save: 'Salvar',
@@ -128,6 +131,7 @@ export const common = {
   de: {
     search: 'Suchen',
     clearSearch: 'Suche löschen',
+    freeNote: 'Fitlance ist kostenlos. Keine Abos und keine In-App-Käufe.',
     cancel: 'Abbrechen',
     delete: 'Löschen',
     save: 'Speichern',
@@ -170,6 +174,7 @@ export const common = {
   fr: {
     "search": "Rechercher",
     "clearSearch": "Effacer la recherche",
+    "freeNote": "Fitlance est gratuit. Aucun abonnement ni achat intégré.",
     "cancel": "Annuler",
     "delete": "Supprimer",
     "save": "Enregistrer",

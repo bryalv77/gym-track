@@ -9,7 +9,7 @@ export interface AppTextProps extends RNTextProps {
   tabular?: boolean;
 }
 
-/** Text using the iOS SF type ramp. Defaults to `body` (17pt regular). */
+/** Text using the type ramp. Defaults to `body` (15pt regular). */
 export function AppText({
   variant = 'body',
   color,

@@ -212,7 +212,7 @@ function MemberOverviewSheet({
             </View>
 
             <AppText variant="footnote" color={colors.secondaryLabel} style={styles.sectionLabel}>
-              {t('coach.members.overviewTitle').toUpperCase()}
+              {t('coach.members.overviewTitle')}
             </AppText>
             <ListGroup>
               <ListRow
@@ -230,7 +230,7 @@ function MemberOverviewSheet({
             </ListGroup>
 
             <AppText variant="footnote" color={colors.secondaryLabel} style={styles.sectionLabel}>
-              {t('coach.members.progress').toUpperCase()}
+              {t('coach.members.progress')}
             </AppText>
             <View style={styles.statRow}>
               <StatTile value={assignedToday} label={t('coach.members.assignedToday')} />
@@ -279,7 +279,7 @@ function StatTile({ value, label }: { value: number; label: string }) {
 const styles = StyleSheet.create({
   filters: { gap: 10, marginBottom: 12 },
   filterRow: { flexDirection: 'row', gap: 8 },
-  legendRow: { marginHorizontal: 32, marginTop: 8 },
+  legendRow: { marginTop: 8 },
   overview: { gap: 10, paddingBottom: 8 },
   overviewHeader: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   overviewIdentity: { flex: 1, gap: 2 },

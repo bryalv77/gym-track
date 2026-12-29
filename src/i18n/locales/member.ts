@@ -22,7 +22,7 @@ export const member = {
       set: 'Set {{number}}',
       exercise: 'Exercise',
       otherExercises: "Other exercises",
-      coachNote: "COACH'S NOTE",
+      coachNote: "Coach's note",
     },
     selfie: {
       header: 'DAILY SELFIE',
@@ -61,7 +61,7 @@ export const member = {
       noActivityMsg: 'Check off exercises on the Today tab and your history will appear here.',
       more_one: ' +{{count}} more',
       more_other: ' +{{count}} more',
-      historySubtitle: '{{name}}{{more}} · ≈{{kcal}} kcal · at {{time}}',
+      historySubtitle: '{{name}}{{more}}, ≈{{kcal}} kcal, at {{time}}',
     },
     progress: {
       title: 'Weight & Measures',
@@ -176,7 +176,7 @@ export const member = {
       noActivityMsg: 'Marca ejercicios en la pestaña Hoy y tu historial aparecerá aquí.',
       more_one: ' +{{count}} más',
       more_other: ' +{{count}} más',
-      historySubtitle: '{{name}}{{more}} · ≈{{kcal}} kcal · a las {{time}}',
+      historySubtitle: '{{name}}{{more}}, ≈{{kcal}} kcal, a las {{time}}',
     },
     progress: {
       title: 'Peso y medidas',
@@ -291,7 +291,7 @@ export const member = {
       noActivityMsg: 'Marque exercícios na aba Hoje e seu histórico aparecerá aqui.',
       more_one: ' +{{count}} mais',
       more_other: ' +{{count}} mais',
-      historySubtitle: '{{name}}{{more}} · ≈{{kcal}} kcal · às {{time}}',
+      historySubtitle: '{{name}}{{more}}, ≈{{kcal}} kcal, às {{time}}',
     },
     progress: {
       title: 'Peso e medidas',
@@ -406,7 +406,7 @@ export const member = {
       noActivityMsg: 'Hake Übungen im Tab „Heute“ ab, dann erscheint dein Verlauf hier.',
       more_one: ' +{{count}} weitere',
       more_other: ' +{{count}} weitere',
-      historySubtitle: '{{name}}{{more}} · ≈{{kcal}} kcal · um {{time}}',
+      historySubtitle: '{{name}}{{more}}, ≈{{kcal}} kcal, um {{time}}',
     },
     progress: {
       title: 'Gewicht & Maße',
@@ -521,7 +521,7 @@ export const member = {
       noActivityMsg: "Coche des exercices dans l'onglet Aujourd'hui et ton historique apparaîtra ici.",
       more_one: ' +{{count}} de plus',
       more_other: ' +{{count}} de plus',
-      historySubtitle: '{{name}}{{more}} · ≈{{kcal}} kcal · à {{time}}',
+      historySubtitle: '{{name}}{{more}}, ≈{{kcal}} kcal, à {{time}}',
     },
     progress: {
       title: 'Poids et mensurations',

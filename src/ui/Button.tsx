@@ -4,7 +4,7 @@ import { radius, useTheme, disabledOpacity } from '../theme';
 import { Ionicons, type IconName } from './icons';
 import { AppText } from './Text';
 
-type ButtonVariant = 'filled' | 'tinted' | 'gray' | 'plain' | 'destructive';
+type ButtonVariant = 'filled' | 'outline' | 'tinted' | 'plain' | 'destructive';
 type ButtonSize = 'lg' | 'md' | 'sm';
 
 export interface ButtonProps {
@@ -18,7 +18,9 @@ export interface ButtonProps {
   style?: ViewStyle;
 }
 
-/** iOS-style button: filled blue, tinted, gray, plain text or destructive. */
+/** shadcn-style button: `filled` is the one primary action per view, `outline`
+ *  a bordered secondary, `tinted` a soft accent, `plain` a text link and
+ *  `destructive` a soft red. */
 export function Button({
   label,
   onPress,
@@ -30,28 +32,26 @@ export function Button({
   style,
 }: ButtonProps) {
   const { colors } = useTheme();
-  const heights: Record<ButtonSize, number> = { lg: 50, md: 44, sm: 32 };
-  const fontSizes: Record<ButtonSize, number> = { lg: 17, md: 15, sm: 13 };
+  const heights: Record<ButtonSize, number> = { lg: 44, md: 38, sm: 30 };
+  const fontSizes: Record<ButtonSize, number> = { lg: 15, md: 14, sm: 13 };
 
   const textColor =
     variant === 'filled'
       ? colors.onAccent
       : variant === 'destructive'
         ? colors.systemRed
-        : variant === 'gray'
+        : variant === 'outline'
           ? colors.label
-          : colors.systemBlue;
+          : colors.accent;
 
   const backgroundColor =
     variant === 'filled'
-      ? colors.systemBlue
+      ? colors.primary
       : variant === 'destructive'
         ? colors.redTint
         : variant === 'tinted'
-          ? colors.blueTint
-          : variant === 'gray'
-            ? colors.systemGray5
-            : 'transparent';
+          ? colors.accentTint
+          : 'transparent';
 
   const isDisabled = Boolean(disabled || loading);
 
@@ -66,10 +66,12 @@ export function Button({
         styles.base,
         {
           minHeight: heights[size],
-          paddingVertical: 8,
+          paddingVertical: size === 'sm' ? 4 : 8,
           backgroundColor,
-          borderRadius: size === 'sm' ? radius.md : radius.lg,
-          paddingHorizontal: size === 'sm' ? 14 : 20,
+          borderRadius: radius.md,
+          paddingHorizontal: size === 'sm' ? 12 : 16,
+          borderWidth: variant === 'outline' ? 1 : 0,
+          borderColor: colors.separatorSolid,
         },
         (pressed || disabled) && styles.dimmed,
         style,
@@ -79,13 +81,13 @@ export function Button({
         <ActivityIndicator color={textColor} size="small" />
       ) : (
         <>
-          {icon ? <Ionicons name={icon} size={fontSizes[size] + 2} color={textColor} /> : null}
+          {icon ? <Ionicons name={icon} size={fontSizes[size] + 1} color={textColor} /> : null}
           <AppText
             style={{
               color: textColor,
               fontSize: fontSizes[size],
-              fontWeight: '600',
-              letterSpacing: -0.32,
+              fontWeight: '500',
+              letterSpacing: -0.1,
             }}
           >
             {label}

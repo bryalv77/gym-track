@@ -47,13 +47,13 @@ export function CalendarMonth({
     <View>
       <View style={styles.header}>
         <Pressable onPress={() => goMonth(-1)} hitSlop={10} accessibilityLabel={t('member.calendar.previousMonth')}>
-          <Ionicons name="chevron-back" size={20} color={colors.systemBlue} />
+          <Ionicons name="chevron-back" size={20} color={colors.accent} />
         </Pressable>
         <AppText variant="headline">
           {formatMonthYear(cursor)}
         </AppText>
         <Pressable onPress={() => goMonth(1)} hitSlop={10} accessibilityLabel={t('member.calendar.nextMonth')}>
-          <Ionicons name="chevron-forward" size={20} color={colors.systemBlue} />
+          <Ionicons name="chevron-forward" size={20} color={colors.accent} />
         </Pressable>
       </View>
 
@@ -77,7 +77,7 @@ export function CalendarMonth({
               key={date.toISOString()}
               onPress={() => !disabled && onSelect(date)}
               disabled={disabled}
-              style={[styles.cell, isSelected && { backgroundColor: colors.systemBlue }]}
+              style={[styles.cell, isSelected && { backgroundColor: colors.accent }]}
               accessibilityLabel={date.toDateString()}
             >
               <AppText
@@ -88,7 +88,7 @@ export function CalendarMonth({
                     : disabled
                       ? colors.tertiaryLabel
                       : isToday
-                        ? colors.systemBlue
+                        ? colors.accent
                         : colors.label,
                   fontWeight: isToday && !isSelected ? '700' : '400',
                 }}

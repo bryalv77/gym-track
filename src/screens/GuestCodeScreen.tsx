@@ -48,7 +48,7 @@ export function GuestCodeScreen({ navigation }: Props) {
     <Screen scroll maxWidth={420} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}>
       <NavBar title={t('guest.enter.title')} />
       <View style={styles.header}>
-        <View style={[styles.logo, { backgroundColor: colors.systemBlue }]}>
+        <View style={[styles.logo, { backgroundColor: colors.accent }]}>
           <Ionicons name="key-outline" size={40} color={colors.onAccent} />
         </View>
         <AppText variant="title2" style={{ textAlign: 'center' }}>
@@ -85,6 +85,9 @@ export function GuestCodeScreen({ navigation }: Props) {
           size="md"
           onPress={() => navigation.goBack()}
         />
+        <AppText variant="footnote" color={colors.secondaryLabel} align="center">
+          {t('common.freeNote')}
+        </AppText>
       </View>
     </Screen>
   );

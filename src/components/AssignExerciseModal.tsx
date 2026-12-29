@@ -325,7 +325,7 @@ export function AssignExerciseModal({
         {selectedExercise ? (
           <View style={styles.section}>
             <AppText variant="footnote" color={colors.secondaryLabel}>
-              {t('coach.assign.prescription', { name: exerciseName(selectedExercise).toUpperCase() })}
+              {t('coach.assign.prescription', { name: exerciseName(selectedExercise) })}
             </AppText>
             <View style={[styles.metricsBox, { backgroundColor: colors.background }]}>
               {selectedExercise.metricFields.map((field: MetricField) => (

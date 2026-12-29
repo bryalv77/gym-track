@@ -40,7 +40,7 @@ export function DatePager({
         accessibilityRole="button"
         accessibilityLabel={t('member.datePager.previous')}
       >
-        <Ionicons name="chevron-back" size={18} color={colors.systemBlue} />
+        <Ionicons name="chevron-back" size={18} color={colors.accent} />
       </Pressable>
 
       <Pressable
@@ -79,7 +79,7 @@ export function DatePager({
         <Ionicons
           name="chevron-forward"
           size={18}
-          color={canGoForward ? colors.systemBlue : colors.tertiaryLabel}
+          color={canGoForward ? colors.accent : colors.tertiaryLabel}
         />
       </Pressable>
 

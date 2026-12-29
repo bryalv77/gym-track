@@ -119,7 +119,7 @@ export function DashboardScreen() {
       <View style={styles.statsGrid}>
         <StatCard colors={colors} icon="flame" tint={colors.systemOrange} value={`${totals.streak}`} label={t('member.dashboard.dayStreak')} />
         <StatCard colors={colors} icon="checkmark-done-outline" tint={colors.systemGreen} value={`${totals.totalDone}`} label={t('member.dashboard.exercisesDone')} />
-        <StatCard colors={colors} icon="calendar-outline" tint={colors.systemBlue} value={`${totals.weekCount}`} label={t('member.dashboard.thisWeek')} />
+        <StatCard colors={colors} icon="calendar-outline" tint={colors.accent} value={`${totals.weekCount}`} label={t('member.dashboard.thisWeek')} />
         <StatCard colors={colors} icon="flash-outline" tint={colors.systemRed} value={`${totals.kcalThisWeek}`} label={t('member.dashboard.kcalThisWeek')} />
       </View>
 

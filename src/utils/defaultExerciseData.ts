@@ -9,7 +9,7 @@ export function currentLang(): Lang {
 const normalize = (value: string) => value.trim().toLowerCase();
 
 /** The starter exercise whose stored name matches any of its translations. */
-function findDefaultByName(name: string): DefaultExercise | undefined {
+export function findDefaultByName(name: string): DefaultExercise | undefined {
   const needle = normalize(name);
   return DEFAULT_EXERCISES.find((item) =>
     LANGS.some((lang) => normalize(item.text[lang].name) === needle),

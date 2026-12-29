@@ -16,12 +16,12 @@ export function LegalLinks() {
       <ListGroup>
         <ListRow
           title={t('profile.privacyPolicy')}
-          icon={{ name: 'shield-checkmark-outline', color: colors.systemBlue, background: colors.blueTint }}
+          icon={{ name: 'shield-checkmark-outline', color: colors.accent, background: colors.accentTint }}
           onPress={() => openExternalUrl(`${SITE}/privacy`)}
         />
         <ListRow
           title={t('profile.terms')}
-          icon={{ name: 'document-text-outline', color: colors.systemBlue, background: colors.blueTint }}
+          icon={{ name: 'document-text-outline', color: colors.accent, background: colors.accentTint }}
           onPress={() => openExternalUrl(`${SITE}/terms`)}
         />
       </ListGroup>

@@ -229,7 +229,7 @@ function AssignmentRow({
   return (
     <ListRow
       title={(exercise ? exerciseName(exercise) : null) ?? t('coach.plan.exerciseFallback')}
-      subtitle={`${member?.name ?? t('coach.plan.memberFallback')}${assignment.routineName ? ` · ${assignment.routineName}` : ''} · ${summary}${assignment.notes ? `\n${assignment.notes}` : ''}`}
+      subtitle={`${member?.name ?? t('coach.plan.memberFallback')}${assignment.routineName ? `, ${assignment.routineName}` : ''}, ${summary}${assignment.notes ? `\n${assignment.notes}` : ''}`}
       leading={<Avatar name={member?.name ?? t('coach.plan.memberFallback')} size={34} photoUrl={member?.photoData} />}
       chevron
       onPress={onPress}

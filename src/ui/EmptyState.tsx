@@ -4,7 +4,8 @@ import { useTheme } from '../theme';
 import { AppText } from './Text';
 import { Ionicons, type IconName } from './icons';
 
-/** Friendly placeholder when a list has no content yet. */
+/** Quiet placeholder when a list has no content yet: a small muted icon and
+ *  text that says what the user will get once there is data. */
 export function EmptyState({
   icon,
   title,
@@ -17,9 +18,7 @@ export function EmptyState({
   const { colors } = useTheme();
   return (
     <View style={styles.container}>
-      <View style={[styles.circle, { backgroundColor: colors.fill }]}>
-        <Ionicons name={icon} size={30} color={colors.systemGray} />
-      </View>
+      <Ionicons name={icon} size={24} color={colors.tertiaryLabel} />
       <AppText variant="headline" align="center">
         {title}
       </AppText>
@@ -38,7 +37,6 @@ export function EmptyState({
 }
 
 const styles = StyleSheet.create({
-  container: { alignItems: 'center', gap: 10, paddingVertical: 36, paddingHorizontal: 16 },
-  circle: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
+  container: { alignItems: 'center', gap: 8, paddingVertical: 32, paddingHorizontal: 16 },
   message: { maxWidth: 280 },
 });

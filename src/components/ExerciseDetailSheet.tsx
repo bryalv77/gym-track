@@ -79,7 +79,7 @@ export function ExerciseDetailSheet({
           <Button
             label={done ? t('member.detail.markNotDone') : t('member.detail.markDone')}
             icon={done ? 'close-circle-outline' : 'checkmark-circle-outline'}
-            variant={done ? 'gray' : 'filled'}
+            variant={done ? 'outline' : 'filled'}
             onPress={handleToggle}
             loading={toggling}
           />
@@ -93,7 +93,7 @@ export function ExerciseDetailSheet({
             label={
               t(`member.detail.types.${exercise.type === 'strength' || exercise.type === 'cardio' ? exercise.type : 'general'}`)
             }
-            variant={exercise.type === 'cardio' ? 'orange' : 'blue'}
+            variant={exercise.type === 'cardio' ? 'orange' : 'accent'}
           />
           {done && doneAt ? <Badge label={t('member.detail.doneAt', { time: doneAt })} variant="green" /> : null}
         </View>

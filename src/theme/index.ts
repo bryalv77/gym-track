@@ -1,16 +1,24 @@
 /**
- * iOS design tokens (Human Interface Guidelines) in light and dark variants.
- * Components read them through ThemeProvider/useTheme — never statically — so
- * the whole UI re-themes instantly when the user switches modes.
+ * Design tokens modelled on shadcn/ui's semantic palette (zinc neutrals, a
+ * single indigo accent) at Linear's density: 1px borders, 4–12px radii,
+ * 13–15pt UI text. Components read them through ThemeProvider/useTheme —
+ * never statically — so the whole UI re-themes instantly when the user
+ * switches modes.
  */
 
 export interface ThemeColors {
-  // System colors (accent)
-  systemBlue: string;
-  /** Foreground on accent-colored fills (selected chips, buttons, avatars). */
+  /** Brand accent: links, selected states, focus, progress. */
+  accent: string;
+  /** Foreground on accent- and primary-colored fills (buttons, chips, avatars). */
   onAccent: string;
+  /** Soft accent wash for icon tiles, callouts and secondary buttons. */
+  accentTint: string;
+  /** High-emphasis action fill: near-black in light, near-white in dark. */
+  primary: string;
   /** Dim layer behind modal sheets. */
   scrim: string;
+
+  // Status hues (completion, destructive, cardio) and the avatar palette
   systemGreen: string;
   systemRed: string;
   systemOrange: string;
@@ -21,8 +29,6 @@ export interface ThemeColors {
   systemIndigo: string;
   systemGray: string;
   systemGray2: string;
-  systemGray5: string;
-  systemGray6: string;
 
   // Surfaces
   background: string;
@@ -35,13 +41,14 @@ export interface ThemeColors {
   quaternaryLabel: string;
 
   // Lines & fills
+  /** Hairline dividers inside grouped lists. */
   separator: string;
+  /** Solid 1px border for cards, inputs and chips. */
   separatorSolid: string;
   fill: string;
   fillStrong: string;
 
   // Tints
-  blueTint: string;
   greenTint: string;
   redTint: string;
   orangeTint: string;
@@ -52,8 +59,10 @@ export interface ThemeColors {
 }
 
 export const lightColors: ThemeColors = {
-  systemBlue: '#007AFF',
+  accent: '#5E6AD2',
   onAccent: '#FFFFFF',
+  accentTint: 'rgba(94, 106, 210, 0.10)',
+  primary: '#18181B',
   scrim: 'rgba(0, 0, 0, 0.4)',
   systemGreen: '#34C759',
   systemRed: '#FF3B30',
@@ -63,37 +72,36 @@ export const lightColors: ThemeColors = {
   systemPink: '#FF2D55',
   systemTeal: '#30B0C7',
   systemIndigo: '#5856D6',
-  systemGray: '#8E8E93',
-  systemGray2: '#AEAEB2',
-  systemGray5: '#E5E5EA',
-  systemGray6: '#F2F2F7',
+  systemGray: '#71717A',
+  systemGray2: '#D4D4D8',
 
-  background: '#F2F2F7',
+  background: '#FAFAFA',
   surface: '#FFFFFF',
 
-  label: '#000000',
-  secondaryLabel: 'rgba(60, 60, 67, 0.60)',
-  tertiaryLabel: 'rgba(60, 60, 67, 0.56)',
-  quaternaryLabel: 'rgba(60, 60, 67, 0.45)',
+  label: '#18181B',
+  secondaryLabel: '#52525B',
+  tertiaryLabel: '#71717A',
+  quaternaryLabel: '#A1A1AA',
 
-  separator: 'rgba(60, 60, 67, 0.29)',
-  separatorSolid: '#C6C6C8',
-  fill: 'rgba(120, 120, 128, 0.12)',
-  fillStrong: 'rgba(120, 120, 128, 0.20)',
+  separator: 'rgba(24, 24, 27, 0.09)',
+  separatorSolid: '#E4E4E7',
+  fill: 'rgba(24, 24, 27, 0.05)',
+  fillStrong: 'rgba(24, 24, 27, 0.10)',
 
-  blueTint: 'rgba(0, 122, 255, 0.12)',
   greenTint: 'rgba(52, 199, 89, 0.14)',
-  redTint: 'rgba(255, 59, 48, 0.12)',
-  orangeTint: 'rgba(255, 149, 0, 0.14)',
-  purpleTint: 'rgba(175, 82, 222, 0.14)',
+  redTint: 'rgba(255, 59, 48, 0.10)',
+  orangeTint: 'rgba(255, 149, 0, 0.12)',
+  purpleTint: 'rgba(175, 82, 222, 0.12)',
 
-  tabBarInactive: 'rgba(60, 60, 67, 0.60)',
+  tabBarInactive: '#71717A',
 };
 
 export const darkColors: ThemeColors = {
-  systemBlue: '#0A84FF',
-  onAccent: '#FFFFFF',
-  scrim: 'rgba(0, 0, 0, 0.4)',
+  accent: '#7C85DD',
+  onAccent: '#141416',
+  accentTint: 'rgba(124, 133, 221, 0.16)',
+  primary: '#FAFAFA',
+  scrim: 'rgba(0, 0, 0, 0.6)',
   systemGreen: '#30D158',
   systemRed: '#FF453A',
   systemOrange: '#FF9F0A',
@@ -102,31 +110,28 @@ export const darkColors: ThemeColors = {
   systemPink: '#FF375F',
   systemTeal: '#40C8E0',
   systemIndigo: '#5E5CE6',
-  systemGray: '#8E8E93',
-  systemGray2: '#636366',
-  systemGray5: '#2C2C2E',
-  systemGray6: '#1C1C1E',
+  systemGray: '#A1A1AA',
+  systemGray2: '#3F3F46',
 
-  background: '#000000',
-  surface: '#1C1C1E',
+  background: '#0F0F10',
+  surface: '#18181B',
 
-  label: '#FFFFFF',
-  secondaryLabel: 'rgba(235, 235, 245, 0.60)',
-  tertiaryLabel: 'rgba(235, 235, 245, 0.56)',
-  quaternaryLabel: 'rgba(235, 235, 245, 0.45)',
+  label: '#FAFAFA',
+  secondaryLabel: '#A1A1AA',
+  tertiaryLabel: '#8A8F98',
+  quaternaryLabel: '#52525B',
 
-  separator: 'rgba(84, 84, 88, 0.60)',
-  separatorSolid: '#38383A',
-  fill: 'rgba(118, 118, 128, 0.24)',
-  fillStrong: 'rgba(118, 118, 128, 0.36)',
+  separator: 'rgba(250, 250, 250, 0.08)',
+  separatorSolid: '#27272A',
+  fill: 'rgba(250, 250, 250, 0.06)',
+  fillStrong: 'rgba(250, 250, 250, 0.12)',
 
-  blueTint: 'rgba(10, 132, 255, 0.22)',
-  greenTint: 'rgba(48, 209, 88, 0.22)',
-  redTint: 'rgba(255, 69, 58, 0.22)',
-  orangeTint: 'rgba(255, 159, 10, 0.22)',
-  purpleTint: 'rgba(191, 90, 242, 0.22)',
+  greenTint: 'rgba(48, 209, 88, 0.18)',
+  redTint: 'rgba(255, 69, 58, 0.16)',
+  orangeTint: 'rgba(255, 159, 10, 0.16)',
+  purpleTint: 'rgba(191, 90, 242, 0.16)',
 
-  tabBarInactive: 'rgba(235, 235, 245, 0.60)',
+  tabBarInactive: '#8A8F98',
 };
 
 /** Opacity of a pressed control and of a disabled/dimmed one. */
@@ -134,11 +139,11 @@ export const pressedOpacity = 0.6;
 export const disabledOpacity = 0.4;
 
 export const radius = {
-  sm: 8,
-  md: 10,
-  lg: 12,
-  xl: 16,
-  xxl: 20,
+  sm: 4,
+  md: 6,
+  lg: 8,
+  xl: 12,
+  xxl: 16,
   pill: 999,
 } as const;
 
@@ -147,19 +152,19 @@ export const tabularNums = {
   fontVariant: ['tabular-nums' as const],
 };
 
-/** iOS text styles (SF font ramp). */
+/** Type ramp: tight tracking and 13–15pt body text for a dense, quiet UI. */
 export const typography = {
-  largeTitle: { fontSize: 34, lineHeight: 41, fontWeight: '700', letterSpacing: 0.37 },
-  title1: { fontSize: 28, lineHeight: 34, fontWeight: '700', letterSpacing: 0.36 },
-  title2: { fontSize: 22, lineHeight: 28, fontWeight: '700', letterSpacing: 0.35 },
-  title3: { fontSize: 20, lineHeight: 25, fontWeight: '600', letterSpacing: 0.38 },
-  headline: { fontSize: 17, lineHeight: 22, fontWeight: '600', letterSpacing: -0.41 },
-  body: { fontSize: 17, lineHeight: 22, fontWeight: '400', letterSpacing: -0.43 },
-  callout: { fontSize: 16, lineHeight: 21, fontWeight: '400', letterSpacing: -0.32 },
-  subheadline: { fontSize: 15, lineHeight: 20, fontWeight: '400', letterSpacing: -0.24 },
-  footnote: { fontSize: 13, lineHeight: 18, fontWeight: '400', letterSpacing: -0.08 },
+  largeTitle: { fontSize: 26, lineHeight: 32, fontWeight: '600', letterSpacing: -0.4 },
+  title1: { fontSize: 22, lineHeight: 28, fontWeight: '600', letterSpacing: -0.3 },
+  title2: { fontSize: 19, lineHeight: 26, fontWeight: '600', letterSpacing: -0.2 },
+  title3: { fontSize: 17, lineHeight: 24, fontWeight: '600', letterSpacing: -0.2 },
+  headline: { fontSize: 15, lineHeight: 20, fontWeight: '600', letterSpacing: -0.1 },
+  body: { fontSize: 15, lineHeight: 22, fontWeight: '400', letterSpacing: -0.15 },
+  callout: { fontSize: 15, lineHeight: 21, fontWeight: '400', letterSpacing: -0.15 },
+  subheadline: { fontSize: 14, lineHeight: 20, fontWeight: '400', letterSpacing: -0.1 },
+  footnote: { fontSize: 13, lineHeight: 18, fontWeight: '400', letterSpacing: -0.05 },
   caption1: { fontSize: 12, lineHeight: 16, fontWeight: '400', letterSpacing: 0 },
-  caption2: { fontSize: 11, lineHeight: 13, fontWeight: '500', letterSpacing: 0.06 },
+  caption2: { fontSize: 11, lineHeight: 14, fontWeight: '500', letterSpacing: 0.1 },
 } as const;
 
 export type TypographyVariant = keyof typeof typography;

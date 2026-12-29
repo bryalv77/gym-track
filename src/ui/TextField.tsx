@@ -8,7 +8,7 @@ export interface TextFieldProps extends TextInputProps {
   error?: string | null;
 }
 
-/** iOS-style form field: small-caps label, rounded input, blue focus ring. */
+/** shadcn-style form field: 13pt medium label, bordered input, accent focus. */
 export function TextField({ label, error, style, multiline, ...inputProps }: TextFieldProps) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
@@ -31,9 +31,12 @@ export function TextField({ label, error, style, multiline, ...inputProps }: Tex
         }}
         style={[
           styles.input,
-          { backgroundColor: colors.surface, borderColor: colors.separator, color: colors.label },
+          {
+            backgroundColor: colors.surface,
+            borderColor: focused ? colors.accent : colors.separatorSolid,
+            color: colors.label,
+          },
           multiline && styles.multiline,
-          focused && { borderColor: colors.systemBlue },
           error != null && { borderColor: colors.systemRed },
           style,
         ]}
@@ -49,19 +52,14 @@ export function TextField({ label, error, style, multiline, ...inputProps }: Tex
 
 const styles = StyleSheet.create({
   container: { gap: 6 },
-  label: {
-    fontSize: 11,
-    fontWeight: '600',
-    letterSpacing: 0.5,
-    textTransform: 'uppercase',
-  },
+  label: { fontSize: 13, fontWeight: '500' },
   input: {
     borderRadius: radius.md,
-    borderWidth: 1.5,
+    borderWidth: 1,
     paddingHorizontal: 12,
-    paddingVertical: 10,
-    minHeight: 46,
-    fontSize: 17,
+    paddingVertical: 8,
+    minHeight: 40,
+    fontSize: 15,
   },
   multiline: {
     minHeight: 100,

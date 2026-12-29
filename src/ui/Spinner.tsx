@@ -7,7 +7,7 @@ export function ScreenLoader() {
   const { colors } = useTheme();
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <ActivityIndicator size="large" color={colors.systemBlue} />
+      <ActivityIndicator size="large" color={colors.accent} />
     </View>
   );
 }

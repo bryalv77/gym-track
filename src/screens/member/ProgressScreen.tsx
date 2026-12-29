@@ -117,7 +117,7 @@ export function ProgressScreen() {
     if (entry.waistCm != null) parts.push(`${t('member.progress.waist')} ${entry.waistCm}`);
     if (entry.armCm != null) parts.push(`${t('member.progress.arm')} ${entry.armCm}`);
     if (entry.thighCm != null) parts.push(`${t('member.progress.thigh')} ${entry.thighCm}`);
-    return parts.join(' · ');
+    return parts.join(', ');
   };
 
   return (
@@ -150,7 +150,7 @@ export function ProgressScreen() {
       {latest ? (
         <Card style={styles.latestCard}>
           <AppText variant="footnote" color={colors.secondaryLabel}>
-            {t('member.progress.latest', { date: formatShortDate(parseDateKey(latest.dateKey)) }).toUpperCase()}
+            {t('member.progress.latest', { date: formatShortDate(parseDateKey(latest.dateKey)) })}
           </AppText>
           <View style={styles.latestGrid}>
             <Metric value={latest.weightKg != null ? `${latest.weightKg}` : '—'} unit={t('member.units.kg')} label={t('member.progress.weight')} />
@@ -181,7 +181,7 @@ export function ProgressScreen() {
           <AppText variant="footnote" color={colors.secondaryLabel}>
             {t('member.progress.lastEntries', { count: weightEntries.length })}
           </AppText>
-          <BarChart data={weightEntries} baseline="min" barColor={colors.systemBlue} />
+          <BarChart data={weightEntries} baseline="min" barColor={colors.accent} />
         </Card>
       ) : null}
 

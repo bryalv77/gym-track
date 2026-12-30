@@ -2,7 +2,7 @@
 const roles = [
   {
     name: 'Members',
-    text: 'See today\'s exercises, check them off, and watch your streak grow. Log weight, body measurements and progress selfies.',
+    text: 'See today\'s exercises, check them off, and track your streak. Log weight, body measurements and progress selfies.',
   },
   {
     name: 'Coaches',
@@ -16,14 +16,14 @@ const roles = [
 
 const features = [
   ['Daily workout plan', 'Your coach\'s plan for the day, front and center. Tick exercises off as you go.'],
-  ['Streaks & dashboard', 'Consistency made visible, so skipping a day feels like something.'],
+  ['Streaks and dashboard', 'See the days you trained and your weekly history.'],
   ['Body progress', 'Weight, measurements and progress selfies in one timeline.'],
   ['Multi-gym', 'One app for many gyms, each with its own coaches and members.'],
-  ['iOS, Android & Web', 'One codebase, native feel everywhere, light and dark mode.'],
+  ['iOS, Android and web', 'The same app everywhere, with light and dark mode.'],
   ['Live sync', 'Coach edits show up on the member\'s phone without a refresh.'],
 ];
 
-const title = 'Fitlance: your gym, your coach, your plan';
+const title = 'Fitlance: workout plans for gyms, coaches and members';
 const description =
   'Fitlance connects members, coaches and gym admins. Daily workouts, streaks, body progress and a shared exercise library on iOS, Android and the web.';
 ---
@@ -52,10 +52,9 @@ const description =
 
     <main>
       <section class="hero">
-        <h1>Train with a plan.<br />Not a guess.</h1>
+        <h1>Your coach's workout plan, in your pocket.</h1>
         <p class="lead">
-          Fitlance puts your coach's plan in your pocket. Check off today's workout, keep your streak
-          and track your progress, all in one app built for gyms.
+          Fitlance lets gym members follow their coach's plan and check off today's workout. Track your streak and progress in one app.
         </p>
         <div class="cta">
           <a class="btn primary" href="#get">Get the app</a>
@@ -64,7 +63,7 @@ const description =
       </section>
 
       <section id="roles">
-        <h2>Built for everyone in the gym</h2>
+        <h2>For members, coaches and admins</h2>
         <div class="grid three">
           {roles.map((r) => (
             <article class="card">
@@ -76,7 +75,7 @@ const description =
       </section>
 
       <section id="features">
-        <h2>Everything you need, nothing you don't</h2>
+        <h2>Features</h2>
         <ul class="grid three plain">
           {features.map(([t, d]) => (
             <li>
@@ -88,7 +87,7 @@ const description =
       </section>
 
       <section id="get" class="final">
-        <h2>Ready to start?</h2>
+        <h2>Get started</h2>
         <p>Ask your gym for an invite, or open the web app now.</p>
         <a class="btn primary" href="https://gym-track-web.bryalv77.workers.dev">Open Fitlance</a>
       </section>
@@ -96,7 +95,7 @@ const description =
 
     <footer>
       <span>© {new Date().getFullYear()} Fitlance</span>
-      <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:info@devalv.com">Support</a></span>
+      <span class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:info@devalv.com">Support</a></span>
     </footer>
   </body>
 </html>
@@ -161,9 +160,9 @@ const description =
   .grid.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .plain { list-style: none; padding: 0; margin: 0; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-  .card h3 { color: var(--accent-ink); }
-  .plain li { border-top: 2px solid var(--accent); padding-top: 14px; }
+  .plain li { border-top: 1px solid var(--line); padding-top: 14px; }
   .final { text-align: center; border-top: 1px solid var(--line); }
   .final p { margin-bottom: 24px; }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+  .footer-links { display: inline-flex; flex-wrap: wrap; gap: 12px; }
 </style>

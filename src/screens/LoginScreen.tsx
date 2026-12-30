@@ -48,9 +48,6 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
           <Ionicons name="barbell" size={42} color={colors.onAccent} />
         </View>
         <AppText variant="largeTitle">Fitlance</AppText>
-        <AppText variant="subheadline" color={colors.secondaryLabel}>
-          {t('auth.tagline')}
-        </AppText>
       </View>
 
       <View style={styles.form}>

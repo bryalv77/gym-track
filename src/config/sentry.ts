@@ -5,12 +5,15 @@ export const navigationIntegration = Sentry.reactNavigationIntegration({
   enableTimeToInitialDisplay: true,
 });
 
-const SENTRY_DSN = process.env.EXPO_PUBLIC_SENTRY_DSN?.trim() || '';
+const SENTRY_DSN =
+  process.env.EXPO_PUBLIC_SENTRY_DSN?.trim() ||
+  'https://9feeae889e7910c284b3c8fbf055ad35@o4512526793703424.ingest.de.sentry.io/4512526822473808';
 
 let initialized = false;
 
 export function initSentry(): void {
-  if (initialized || !SENTRY_DSN) return;
+  if (initialized) return;
+  if (process.env.NODE_ENV === 'test' || process.env.JEST_WORKER_ID || process.env.VITEST) return;
   initialized = true;
 
   Sentry.init({
@@ -27,7 +30,6 @@ export function initSentry(): void {
 }
 
 export function setSentryUser(profile: UserProfile | null): void {
-  if (!SENTRY_DSN) return;
   if (!profile) {
     Sentry.setUser(null);
     Sentry.setTag('user_role', 'anonymous');
@@ -41,7 +43,6 @@ export function setSentryUser(profile: UserProfile | null): void {
 }
 
 export function captureError(error: unknown, context?: Record<string, unknown>): void {
-  if (!SENTRY_DSN) return;
   Sentry.captureException(error, context ? { extra: context } : undefined);
 }
 

@@ -9,12 +9,13 @@
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "@sentry/astro": "^11.30.0",
+    "astro": "^7.5.4"
   },
   "devDependencies": {
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.177.0"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.31.0",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",

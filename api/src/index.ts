@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import * as Sentry from '@sentry/cloudflare';
 import { cors } from 'hono/cors';
 import type { AppEnv } from './types';
 import { authRouter } from './routes/auth';
@@ -13,6 +14,8 @@ import { selfiesRouter } from './routes/selfies';
 import { guestRouter, shareRouter } from './routes/share';
 
 const app = new Hono<AppEnv>();
+
+app.use(Sentry.honoMiddleware(app));
 
 // CORS_ORIGIN is a comma-separated allowlist; native apps send no Origin header.
 app.use(
@@ -45,4 +48,27 @@ app.route('/api/selfies', selfiesRouter);
 app.route('/api/share', shareRouter);
 app.route('/api/guest', guestRouter);
 
-export default app;
+app.onError((err, c) => {
+  Sentry.captureException(err);
+  return c.json({ error: 'Internal server error' }, 500);
+});
+
+export default Sentry.withSentry(
+  (env) => ({
+    dsn:
+      env.SENTRY_DSN ||
+      'https://88b1629a983260edb1f181d5e5dbdb53@o4512526793703424.ingest.de.sentry.io/4512526839578704',
+    environment: env.SENTRY_ENVIRONMENT || 'production',
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: false,
+      httpBodies: [],
+      urlQueryParams: false,
+      databaseQueryData: false,
+    },
+    tracesSampleRate: 0.2,
+    integrations: [Sentry.consoleLoggingIntegration({ levels: ['warn', 'error'] })],
+  }),
+  app,
+);

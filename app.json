@@ -59,7 +59,8 @@
           "organization": "devalv",
           "project": "fitlance"
         }
-      ]
+      ],
+      "@sentry/react-native"
     ]
   }
 }

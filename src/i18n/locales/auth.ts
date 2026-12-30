@@ -16,7 +16,6 @@ export const auth = {
       "needFields": "Enter the code and a password of at least 6 characters."
     },
     "signIn": "Sign In",
-    "tagline": "Train. Track. Progress.",
     "email": "Email",
     "emailPlaceholder": "you@email.com",
     "password": "Password",
@@ -59,7 +58,6 @@ export const auth = {
       "needFields": "Escribe el código y una contraseña de al menos 6 caracteres."
     },
     "signIn": "Iniciar sesión",
-    "tagline": "Entrena. Registra. Progresa.",
     "email": "Correo electrónico",
     "emailPlaceholder": "tu@ejemplo.com",
     "password": "Contraseña",
@@ -102,7 +100,6 @@ export const auth = {
       "needFields": "Digite o código e uma senha com pelo menos 6 caracteres."
     },
     "signIn": "Entrar",
-    "tagline": "Treine. Registre. Evolua.",
     "email": "E-mail",
     "emailPlaceholder": "voce@exemplo.com",
     "password": "Senha",
@@ -145,7 +142,6 @@ export const auth = {
       "needFields": "Gib den Code und ein Passwort mit mindestens 6 Zeichen ein."
     },
     "signIn": "Anmelden",
-    "tagline": "Trainieren. Tracken. Fortschritt.",
     "email": "E-Mail",
     "emailPlaceholder": "du@beispiel.de",
     "password": "Passwort",
@@ -188,7 +184,6 @@ export const auth = {
       "needFields": "Saisis le code et un mot de passe d’au moins 6 caractères."
     },
     "signIn": "Se connecter",
-    "tagline": "T'entraîner. Suivre. Progresser.",
     "email": "E-mail",
     "emailPlaceholder": "toi@exemple.com",
     "password": "Mot de passe",

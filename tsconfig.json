@@ -4,5 +4,5 @@
     "strict": true,
     "allowImportingTsExtensions": true
   },
-  "exclude": ["api", "dist", "node_modules"]
+  "exclude": ["api", "landing", "dist", "node_modules"]
 }
